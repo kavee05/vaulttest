@@ -23,12 +23,12 @@ Tick a box when a task is done and commit. Latest update at the top of the log.
 - [ ] Chapter 2 draft sent to supervisor
 
 ## Phase 2 · Toolchain and board bring-up
-- [ ] Install Keil MDK and ULINK2 driver on Windows
-- [ ] Flash the Blinky example to the MCBSTM32F400
+- [x] Install Keil MDK and ULINK2 driver on Windows
+- [x] Flash the Blinky example to the MCBSTM32F400
 - [ ] Read joystick, LCD and UART sections of the board manual; write the pin map
 - [ ] Build and flash from the command line (UV4 -b / -f) so it can be automated
 - [ ] Serial output from the board seen on the laptop (USB-RS232)
-- [ ] Run Qwen2.5-Coder locally on the AMD laptop (llama.cpp Vulkan or Ollama)
+- [x] Run Qwen2.5-Coder locally on the AMD laptop (llama.cpp Vulkan or Ollama)
 - [ ] Ask supervisor about access to a UTM lab GPU PC
 
 ## Phase 3 · System and rig design → Chapter 3
@@ -44,7 +44,7 @@ Tick a box when a task is done and commit. Latest update at the top of the log.
 - [ ] Firmware for REQ-JOY-01 (joystick LEFT shows "LEFT" on LCD)
 - [ ] Pi script presses joystick LEFT and reads the serial log
 - [ ] Hand-written test passes on the real board
-- [ ] LLM generates the same test from the requirement
+- [x] LLM generates the same test from the requirement
 - [ ] Seed one bug (LEFT/RIGHT swapped) and see the test fail
 - [ ] Demo video recorded
 
@@ -66,6 +66,7 @@ Tick a box when a task is done and commit. Latest update at the top of the log.
 ---
 
 ## Log
+- **07/12/2026** — Keil MDK 5.43a installed; Blinky (DFP 2.17.1, MDK-Middleware 7.17.0) built and flashed via ULINK2 (Verify OK). Ollama + qwen2.5-coder:3b generated a valid TC for REQ-JOY-01 in 36.7 s with airplane mode on. Evidence in `docs/evidence/`.
 - **24/11/2026** — Chapter 3 first draft written (framework, requirements, design, evaluation plan, schedule).
 - **24/11/2026** — Literature collected and verified; Chapter 2 first draft written.
 - **24/11/2026** — Repository created. Design documents uploaded. Implementation not started.

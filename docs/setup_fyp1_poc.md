@@ -28,3 +28,10 @@ UV4.exe -f Blinky.uvprojx -o flash_log.txt
 4. Screenshot the terminal and `tests/generated/TC-JOY-01.yaml` — this is result B.
 
 If the laptop is too slow, use `notebooks/colab_generate.ipynb` on Colab (public sample only).
+
+## Notes from the first real setup (07/12/2026)
+- MCBSTM32F400 is only in **Keil::STM32F4xx_DFP 2.17.1** (Previous versions in Pack Installer); 3.x dropped the MCB boards.
+- Blinky needs **Keil::MDK-Middleware 7.17.0** (Project > Manage > Select Software Packs: untick "use latest", fix 7.17.0). 8.x removed the Board Support API.
+- A corrupt `Geehy.APM32F00x_DFP.pdsc` in `%LOCALAPPDATA%\Arm\Packs\.Web` stopped the board list loading; moving it out fixed it.
+- Pack Installer buttons need a press-and-release, and the copy started by the MDK installer runs as admin, so close it and reopen from µVision.
+- `run_vaulttest.bat` / `run_offline.bat` (in the laptop folder) wrap the generator for one-click runs.
