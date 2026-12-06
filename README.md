@@ -44,6 +44,15 @@ eval/          Seeded-fault experiments and results
 ```
 
 
+## Run the FYP 1 proof of concept (Windows laptop)
+
+1. `firmware/vaulttest_fw/flash_correct.bat`: build and flash the firmware (blinker + joystick together).
+2. `1_generate_tests.bat`: the local model writes test cases for REQ-LED-01, REQ-BTN-01, REQ-JOY-01, REQ-JOY-02 (offline).
+3. `2_run_tests_correct.bat`: you act as the rig. Follow each step on the board, answer y/n. The local model writes the report (`reports/*.html`).
+4. `firmware/vaulttest_fw/flash_bug.bat`, then `3_run_tests_bug.bat`: same tests on the seeded-bug build. The joystick tests should FAIL.
+
+How the Raspberry Pi takes over the tester's job in FYP 2: [`docs/rig_explained.md`](docs/rig_explained.md).
+
 ## Latest results (07/12/2026)
 
 **Board programmed through the ULINK2 (Keil MCBSTM32F400 running Blinky)**
@@ -66,7 +75,7 @@ See **[PROGRESS.md](PROGRESS.md)** for the live checklist and **[Milestones](../
 | 1. Literature review (Chapter 2) | FYP 1 | 🟡 Draft done, awaiting supervisor |
 | 2. Toolchain and board bring-up | FYP 1 | 🟡 Board flashed, local LLM running |
 | 3. System and rig design (Chapter 3) | FYP 1 | 🟡 Draft done, wiring diagram pending |
-| 4. First end-to-end test (joystick) | FYP 1 | ⏳ Not started |
+| 4. First end-to-end test (blinker + joystick) | FYP 1 | 🟡 Firmware flashed, manual test run next |
 | 5. FYP 1 report and presentation | FYP 1 | ⏳ Not started |
 | 6. Full rig and all five agents | FYP 2 | — |
 | 7. Seeded-bug experiments | FYP 2 | — |

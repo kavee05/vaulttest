@@ -4,8 +4,8 @@ name: Keil MCBSTM32F400
 mcu: STM32F407IG (Arm Cortex-M4)
 build:
   tool: keil-uv4
-  project: firmware/joystick_demo/joystick_demo.uvprojx
-  target: MCBSTM32F400
+  project: firmware/vaulttest_fw/VaultTest_FW.uvprojx
+  target: Debug
 inputs:            # signals the Raspberry Pi can drive
   - joystick_left
   - joystick_right
@@ -14,10 +14,10 @@ inputs:            # signals the Raspberry Pi can drive
   - joystick_select
   - button_user
 observations:      # what the rig can read back
-  - uart_log       # RS232 via USB adapter
-  - lcd_text       # camera + OCR
-  - led_state      # camera
-  - pot_voltage    # ADS1115 ADC
+  - uart_log       # RS232 via USB adapter (FYP 2)
+  - lcd_text       # FYP 1: tester reads it; FYP 2: camera + OCR
+  - led_state      # FYP 1: tester watches LD1; FYP 2: camera
+  - pot_voltage    # ADS1115 ADC (FYP 2)
 actions:           # typed commands the executor accepts
   - reset_board
   - press

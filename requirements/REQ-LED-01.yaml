@@ -1,7 +1,9 @@
 id: REQ-LED-01
-title: Running light after reset
-description: After the board is reset, the LEDs light up one after another as a running light, moving to the next LED every 500 ms.
+title: 'Blinker runs after reset'
+description: 'After the board is reset, LED LD1 blinks continuously, 500 ms on and 500 ms off, and the LCD shows "LED : RUNNING".'
 expected:
   - observe: led_state
-    contains: "running"
-    period_ms: 500
+    contains: "blinking"
+    period_ms: 1000
+  - observe: lcd_text
+    contains: "LED : RUNNING"

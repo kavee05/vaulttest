@@ -1,10 +1,13 @@
 id: REQ-BTN-01
-title: USER button stops and starts the running light
-description: While the running light is active, pressing the USER button stops it. Pressing the USER button again starts it again.
+title: 'USER button stops and restarts the blinker'
+description: 'While LD1 is blinking, pressing the USER button stops the blinking (LD1 off) and the LCD shows "LED : STOPPED". Pressing USER again restarts the blinking and the LCD shows "LED : RUNNING".'
+inputs:
+  - signal: button_user
+    action: press
 expected:
-  - observe: led_state
-    equals: "stopped"
+  - observe: lcd_text
+    contains: "LED : STOPPED"
     after: "first press"
-  - observe: led_state
-    contains: "running"
+  - observe: lcd_text
+    contains: "LED : RUNNING"
     after: "second press"

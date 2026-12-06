@@ -1,0 +1,10 @@
+id: REQ-JOY-02
+title: 'Joystick RIGHT shows on the LCD'
+description: 'When the joystick is pushed RIGHT, the LCD shows "JOY : RIGHT" within 200 ms.'
+inputs:
+  - signal: joystick_right
+    action: press
+expected:
+  - observe: lcd_text
+    contains: "JOY : RIGHT"
+    within_ms: 200
