@@ -1,0 +1,25 @@
+# Board adapter: Keil MCBSTM32F400 (STM32F407IG)
+# Pin numbers are TO BE CONFIRMED from the MCBSTM32F400 user manual (Phase 2 issue).
+name: Keil MCBSTM32F400
+mcu: STM32F407IG (Arm Cortex-M4)
+build:
+  tool: keil-uv4
+  project: firmware/joystick_demo/joystick_demo.uvprojx
+  target: MCBSTM32F400
+inputs:            # signals the Raspberry Pi can drive
+  - joystick_left
+  - joystick_right
+  - joystick_up
+  - joystick_down
+  - joystick_select
+  - button_user
+observations:      # what the rig can read back
+  - uart_log       # RS232 via USB adapter
+  - lcd_text       # camera + OCR
+  - led_state      # camera
+  - pot_voltage    # ADS1115 ADC
+actions:           # typed commands the executor accepts
+  - reset_board
+  - press
+  - release
+  - wait_ms
