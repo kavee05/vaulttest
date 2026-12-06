@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>VaultTest report</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:32px auto;padding:0 16px;color:#1d2433}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #d5dae3;padding:8px;text-align:left}
+th{background:#eef1f6}.pass{color:#11793b;font-weight:700}.fail{color:#b3261e;font-weight:700}
+pre{white-space:pre-wrap;background:#f5f7fa;padding:14px;border-radius:6px}.meta td{border:none;padding:2px 8px}</style></head>
+<body><h1>VaultTest report: bug firmware</h1>
+<table class="meta"><tr><td>Date</td><td>2026-12-07 04:45:07</td></tr><tr><td>Board</td><td>Keil MCBSTM32F400</td></tr>
+<tr><td>Local model</td><td>qwen2.5-coder:3b (http://localhost:11434)</td></tr><tr><td>Executor</td><td>Human tester following the AI-generated steps (FYP 1). Raspberry Pi rig in FYP 2.</td></tr>
+<tr><td>Result</td><td><b>2/4 passed</b></td></tr></table>
+<h2>Results</h2><table><tr><th>Test</th><th>Requirement</th><th>Verdict</th></tr><tr><td>TC-REQ-BTN-01</td><td>REQ-BTN-01</td><td class='pass'>PASS</td></tr><tr><td>TC-REQ-JOY-01</td><td>REQ-JOY-01</td><td class='fail'>FAIL</td></tr><tr><td>TC-REQ-JOY-02</td><td>REQ-JOY-02</td><td class='fail'>FAIL</td></tr><tr><td>TC-REQ-LED-01</td><td>REQ-LED-01</td><td class='pass'>PASS</td></tr></table>
+<h2>Details</h2><h3>TC-REQ-BTN-01: <span class='pass'>PASS</span></h3><p>While LD1 is blinking, pressing the USER button stops the blinking (LD1 off) and the LCD shows &quot;LED : STOPPED&quot;. Pressing USER again restarts the blinking and the LCD shows &quot;LED : RUNNING&quot;.</p><ul><li>✅ Does the LCD show &quot;LED : STOPPED&quot;?</li><li>✅ Does the LCD show &quot;LED : RUNNING&quot;?</li></ul><h3>TC-REQ-JOY-01: <span class='fail'>FAIL</span></h3><p>When the joystick is pushed LEFT, the LCD shows &quot;JOY : LEFT&quot; within 200 ms. The blinker keeps running at the same time.</p><ul><li>❌ Does the LCD show &quot;JOY : LEFT&quot;? (straight away, within 200 ms) <i>Seen: right</i></li><li>✅ Is LED LD1 blinking?</li></ul><h3>TC-REQ-JOY-02: <span class='fail'>FAIL</span></h3><p>When the joystick is pushed RIGHT, the LCD shows &quot;JOY : RIGHT&quot; within 200 ms.</p><ul><li>❌ Does the LCD show &quot;JOY : RIGHT&quot;? (straight away, within 200 ms) <i>Seen: left</i></li></ul><h3>TC-REQ-LED-01: <span class='pass'>PASS</span></h3><p>After the board is reset, LED LD1 blinks continuously, 500 ms on and 500 ms off, and the LCD shows &quot;LED : RUNNING&quot;.</p><ul><li>✅ Is LED LD1 blinking?</li><li>✅ Does the LCD show &quot;LED : RUNNING&quot;?</li></ul><h2>AI summary (generated locally, offline)</h2><pre>Overall result: 3 passed, 1 failed.
+
+Failed test: TC-REQ-JOY-01 and TC-REQ-JOY-02
+
+TC-REQ-JOY-01: Expected the LCD to show &quot;JOY : LEFT&quot; within 200 ms. The tester saw &quot;right&quot; instead. The most likely cause is a delay in the joystick detection logic in the firmware.
+
+TC-REQ-JOY-02: Expected the LCD to show &quot;JOY : RIGHT&quot; within 200 ms. The tester saw &quot;left&quot; instead. The most likely cause is a delay in the joystick detection logic in the firmware.
+
+Recommendation: Review the joystick detection logic in the firmware to ensure it is functioning correctly and that the delay is set appropriately.</pre>
+</body></html>

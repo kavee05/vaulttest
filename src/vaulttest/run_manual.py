@@ -44,7 +44,7 @@ INPUT_WORDS = {
 REPORT_PROMPT = """You are the triage agent of VaultTest. Below are the results of
 hardware tests run on a Keil MCBSTM32F400 board. Each test came from a written
 requirement. Write a short test report in plain English for an engineer:
-1. One line overall result (how many passed / failed).
+1. One line overall result, using the "counts" field exactly as given.
 2. For each FAILED test: what was expected, what the tester saw, and the most
    likely cause in the firmware, in 2-3 sentences. Do not invent details that
    are not in the results.
@@ -127,6 +127,12 @@ def run_test(tc: dict, req: dict | None) -> dict:
 
 
 def ai_summary(host: str, model: str, run: dict) -> str:
+    # Counts are computed here, not by the model: on 07/12/2026 the 3B model
+    # miscounted (said 3 passed when 2 had passed), so the facts go in fixed.
+    res = run["results"]
+    run = dict(run, counts={"passed": sum(r["verdict"] == "PASS" for r in res),
+                            "failed": sum(r["verdict"] == "FAIL" for r in res),
+                            "total": len(res)})
     try:
         r = requests.post(f"{host}/api/chat", json={
             "model": model, "stream": False, "options": {"temperature": 0.2},

@@ -55,27 +55,29 @@ How the Raspberry Pi takes over the tester's job in FYP 2: [`docs/rig_explained.
 
 ## Latest results (07/12/2026): first end-to-end test on the real board ✅
 
-Requirement → local AI writes the test (offline) → test run on the real MCBSTM32F400 → PASS/FAIL report written by the local AI.
+Requirement → local AI writes the test (offline) → test run on the real MCBSTM32F400 → PASS/FAIL report written by the local AI. The same 4 AI-generated tests were run on two firmware builds.
 
-| Test (AI-generated) | Requirement | Result |
-|---|---|---|
-| TC-REQ-LED-01 | Blinker runs after reset (LD1 500 ms on/off, LCD `LED : RUNNING`) | ✅ PASS |
-| TC-REQ-BTN-01 | USER button stops and restarts the blinker | ✅ PASS |
-| TC-REQ-JOY-01 | Joystick LEFT shows `JOY : LEFT` while the blinker keeps running | ✅ PASS |
-| TC-REQ-JOY-02 | Joystick RIGHT shows `JOY : RIGHT` | ✅ PASS |
+| Test (AI-generated) | Requirement | Correct build | Seeded-bug build (LEFT/RIGHT swapped) |
+|---|---|---|---|
+| TC-REQ-LED-01 | Blinker runs after reset (LD1 500 ms on/off, LCD `LED : RUNNING`) | ✅ PASS | ✅ PASS |
+| TC-REQ-BTN-01 | USER button stops and restarts the blinker | ✅ PASS | ✅ PASS |
+| TC-REQ-JOY-01 | Joystick LEFT shows `JOY : LEFT` while the blinker keeps running | ✅ PASS | ❌ FAIL (saw RIGHT) |
+| TC-REQ-JOY-02 | Joystick RIGHT shows `JOY : RIGHT` | ✅ PASS | ❌ FAIL (saw LEFT) |
+| **Total** | | **4/4** | **2/4: the bug was caught by exactly the two tests that cover it** |
 
-**4/4 passed** on the correct firmware build. Model: qwen2.5-coder:3b on the laptop through Ollama, no internet. Executor in FYP 1: the tester follows the AI's steps by hand; in FYP 2 the Raspberry Pi rig does it.
+Model: qwen2.5-coder:3b on the laptop through Ollama, no internet. Executor in FYP 1: the tester follows the AI's steps by hand; in FYP 2 the Raspberry Pi rig does it ([`docs/rig_explained.md`](docs/rig_explained.md)).
 
-![Test run on the board](docs/evidence/2026-12-07_test_run_correct_build.gif)
+| Correct build | Bug build |
+|---|---|
+| ![Correct build](docs/evidence/2026-12-07_test_run_correct_build.gif) | ![Bug build](docs/evidence/2026-12-07_test_run_bug_build.gif) |
 
-- Video, part 1: [`2026-12-07_test_run_correct_build_part1.mp4`](docs/evidence/2026-12-07_test_run_correct_build_part1.mp4)
-- Video, part 2: [`2026-12-07_test_run_correct_build_part2.mp4`](docs/evidence/2026-12-07_test_run_correct_build_part2.mp4)
-- Test report: [`reports/20261207_041418_correct.md`](reports/20261207_041418_correct.md) (HTML and JSON copies in `reports/`)
+- Correct build videos: [part 1](docs/evidence/2026-12-07_test_run_correct_build_part1.mp4), [part 2](docs/evidence/2026-12-07_test_run_correct_build_part2.mp4); report [`20261207_041418_correct.md`](reports/20261207_041418_correct.md)
+- Bug build videos: [part 1](docs/evidence/2026-12-07_test_run_bug_build_part1.mp4), [part 2](docs/evidence/2026-12-07_test_run_bug_build_part2.mp4), [part 3](docs/evidence/2026-12-07_test_run_bug_build_part3.mp4); report [`20261207_044507_bug.md`](reports/20261207_044507_bug.md)
 - Terminal output: [`2026-12-07_test_run_terminal_all_pass.png`](docs/evidence/2026-12-07_test_run_terminal_all_pass.png)
 - Generated test cases: [`tests/generated/`](tests/generated)
 - Firmware build log (0 errors, Verify OK): [`2026-12-07_vaulttest_fw_build_log.htm`](docs/evidence/2026-12-07_vaulttest_fw_build_log.htm)
 
-Next: run the same tests on the seeded-bug build (`flash_bug.bat`) to show the joystick tests FAIL and the AI explains why.
+**Finding on the AI triage step.** The 3B model's summary of the bug run miscounted (it wrote 3 passed, 1 failed) and blamed "a delay in joystick detection" instead of swapped directions. Test generation was reliable, but diagnosis needs more than the test results. FYP 2 response: pass counts in from code (done), give the triage agent the firmware source through RAG, and compare larger models (7B locally, bigger on the UTM HPC).
 
 ## Earlier results (07/12/2026): board bring-up
 
@@ -99,7 +101,7 @@ See **[PROGRESS.md](PROGRESS.md)** for the live checklist and **[Milestones](../
 | 1. Literature review (Chapter 2) | FYP 1 | 🟡 Draft done, awaiting supervisor |
 | 2. Toolchain and board bring-up | FYP 1 | 🟡 Board flashed, local LLM running |
 | 3. System and rig design (Chapter 3) | FYP 1 | 🟡 Draft done, wiring diagram pending |
-| 4. First end-to-end test (blinker + joystick) | FYP 1 | ✅ 4/4 PASS on the board; bug-build run next |
+| 4. First end-to-end test (blinker + joystick) | FYP 1 | ✅ Correct build 4/4 PASS; bug build 2/4, bug caught |
 | 5. FYP 1 report and presentation | FYP 1 | ⏳ Not started |
 | 6. Full rig and all five agents | FYP 2 | — |
 | 7. Seeded-bug experiments | FYP 2 | — |
