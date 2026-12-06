@@ -4,11 +4,11 @@ From the faculty's FYP 1 schedule (BAI), mapped to VaultTest.
 
 | Week | Dates | Faculty activity | VaultTest status / plan |
 |---|---|---|---|
-| 1–3 | 12 Oct – 1 Nov | Briefing, proposal & consent form, consultation | ✅ Done |
-| 4 | 2 – 8 Nov | Logbook assessment 1 | ✅ Done |
-| 5–6 | 9 – 22 Nov | Literature review, methodology | ✅ Chapter 2 and 3 drafts |
-| 7 | 23 – 29 Nov | Logbook assessment 2 | ✅ Done |
-| 8 | 30 Nov – 6 Dec | Mid-semester break | ✅ Board flashed, local AI offline, first end-to-end test 4/4 PASS |
+| 1–3 | 12 Oct – 1 Nov | Briefing, proposal & consent form, consultation | Done |
+| 4 | 2 – 8 Nov | Logbook assessment 1 | Done |
+| 5–6 | 9 – 22 Nov | Literature review, methodology | Chapter 2 and 3 drafts |
+| 7 | 23 – 29 Nov | Logbook assessment 2 | Done |
+| 8 | 30 Nov – 6 Dec | Mid-semester break | Board flashed, local AI offline, first end-to-end test 4/4 PASS |
 | 9 | 7 – 13 Dec | Development and preliminary findings, discuss with supervisor | Supervisor meeting 07/12; seeded-bug run |
 | 10 | 14 – 20 Dec | Logbook assessment 3 | Logbook entry 5 |
 | 11 | 21 – 27 Dec | Report preparation (UTM thesis format) | Chapter 1, update Ch 2–3, Chapter 4 preliminary findings |

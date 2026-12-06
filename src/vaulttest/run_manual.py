@@ -163,7 +163,7 @@ def write_reports(run: dict, out_dir: Path) -> Path:
         lines.append(f"### {r['test']}: {r['verdict']}")
         lines.append(f"Requirement: {r['requirement_text']}")
         for c in r["checks"]:
-            mark = "✅" if c["pass"] else "❌"
+            mark = "[PASS]" if c["pass"] else "[FAIL]"
             lines.append(f"- {mark} {c['check']}" + (f" Seen: {c['seen']}" if c["seen"] else ""))
         lines.append("")
     lines += ["## AI summary (generated locally, offline)", "", run["ai_summary"], ""]
@@ -176,7 +176,7 @@ def write_reports(run: dict, out_dir: Path) -> Path:
     details = ""
     for r in run["results"]:
         items = "".join(
-            f"<li>{'✅' if c['pass'] else '❌'} {html.escape(c['check'])}"
+            f"<li>{'[PASS]' if c['pass'] else '[FAIL]'} {html.escape(c['check'])}"
             + (f" <i>Seen: {html.escape(c['seen'])}</i>" if c["seen"] else "") + "</li>"
             for c in r["checks"])
         details += (f"<h3>{r['test']}: <span class='{r['verdict'].lower()}'>{r['verdict']}</span></h3>"

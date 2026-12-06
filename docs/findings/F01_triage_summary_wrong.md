@@ -6,7 +6,7 @@
 | Run | `reports/20261207_044507_bug.md` (seeded-bug build, LEFT/RIGHT swapped) |
 | Component | Triage / report summary step (`run_manual.py` → `ai_summary`) |
 | Model | qwen2.5-coder:3b via Ollama, laptop, offline |
-| Status | 🟡 Partly fixed (counting). Diagnosis quality is an FYP 2 work item. |
+| Status | Partly fixed (counting). Diagnosis quality is an FYP 2 work item. |
 
 ## What was right
 
@@ -47,4 +47,4 @@ This is the reason VaultTest separates **generation** (AI), **verdict** (code, f
 
 | Date | Change | Model | Count correct? | Cause correct? |
 |---|---|---|---|---|
-| 07/12/2026 | Baseline | qwen2.5-coder:3b | ❌ | ❌ |
+| 07/12/2026 | Baseline | qwen2.5-coder:3b | No | No |

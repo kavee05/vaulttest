@@ -1,37 +1,43 @@
-# FYP 1 proof of concept: setup guide
+# Setup Guide: FYP 1 Proof of Concept
 
-Goal for the 07/12/2026 meeting: show (A) the board programmed from Keil, and (B) the local AI writing a test from a requirement, offline.
+This guide describes how to set up the development laptop to build the firmware, run the local model and execute the proof-of-concept tests.
 
-## A. Keil board (Windows laptop)
-1. Download **Keil MDK** (MDK-Arm) from keil.arm.com and install it. The free MDK-Community / Lite edition is enough for small programs.
-2. Open **Pack Installer** in µVision, search **MCBSTM32F400**, install the board support pack (`Keil::MCBSTM32F400_BSP`) and `Keil::STM32F4xx_DFP`.
-3. In Pack Installer > Examples tab, copy the **Blinky** example for MCBSTM32F400.
-4. Connect: ULINK2 → board JTAG/SWD header, ULINK2 USB → laptop, board power on.
-5. Options for Target > Debug: select **ULINK2/ME Cortex Debugger**, Settings → port **SW**, the device should appear.
-6. Build (F7), then Flash > Download (F8). LEDs should blink. **Record a short video** — this is result A.
-7. Optional: the RS232 port with a USB-RS232 adapter and PuTTY (115200 8N1) to see serial output.
+## 1. Firmware toolchain (Windows)
 
-Command-line build/flash (needed later by the executor):
-```
-UV4.exe -b Blinky.uvprojx -o build_log.txt
-UV4.exe -f Blinky.uvprojx -o flash_log.txt
-```
+1. Install Keil MDK 5.43a (µVision). The MDK Community licence for non-commercial use has no code-size limit and is sufficient.
+2. In Pack Installer, install:
+   - `Keil::STM32F4xx_DFP` version **2.17.1**. Version 3.x no longer contains the MCB evaluation boards.
+   - `Keil::MDK-Middleware` version **7.17.0**. Version 8.x removed the Board Support API used by the firmware.
+3. Connect the ULINK2 to the board's JTAG/SWD header and to the laptop over USB, and power the board.
+4. Open `firmware/vaulttest_fw/VaultTest_FW.uvprojx`. The pack versions are fixed in the project (Project > Manage > Select Software Packs).
+5. Build (F7) and download (F8), or use `flash_correct.bat` / `flash_bug.bat`, which call `UV4.exe -b` and `UV4.exe -f` from the command line.
 
-## B. Local AI test generation (laptop, offline)
-1. Install **Ollama for Windows** from ollama.com and run `ollama pull qwen2.5-coder:3b` (about 2 GB; try `7b` if the laptop handles it).
-2. Install Python 3.11+, then in the repo folder:
+## 2. Local model
+
+1. Install Ollama for Windows and pull the model:
+   ```
+   ollama pull qwen2.5-coder:3b
+   ```
+2. Install Python 3 and the dependencies from the repository root:
    ```
    pip install -r requirements.txt
+   ```
+3. Generate a test case for one requirement:
+   ```
    python src/vaulttest/generate_test.py requirements/REQ-JOY-01.yaml
    ```
-3. Turn Wi-Fi **off** and run it again to prove it works offline.
-4. Screenshot the terminal and `tests/generated/TC-JOY-01.yaml` — this is result B.
+   The generator refuses any model host other than `localhost`, so requirements and board details never leave the machine. Disable the network to confirm offline operation.
 
-If the laptop is too slow, use `notebooks/colab_generate.ipynb` on Colab (public sample only).
+## 3. Running the tests
 
-## Notes from the first real setup (07/12/2026)
-- MCBSTM32F400 is only in **Keil::STM32F4xx_DFP 2.17.1** (Previous versions in Pack Installer); 3.x dropped the MCB boards.
-- Blinky needs **Keil::MDK-Middleware 7.17.0** (Project > Manage > Select Software Packs: untick "use latest", fix 7.17.0). 8.x removed the Board Support API.
-- A corrupt `Geehy.APM32F00x_DFP.pdsc` in `%LOCALAPPDATA%\Arm\Packs\.Web` stopped the board list loading; moving it out fixed it.
-- Pack Installer buttons need a press-and-release, and the copy started by the MDK installer runs as admin, so close it and reopen from µVision.
-- `run_vaulttest.bat` / `run_offline.bat` (in the laptop folder) wrap the generator for one-click runs.
+See *Reproducing the Proof of Concept* in the [README](../README.md). The executor (`src/vaulttest/run_manual.py`) guides the tester through each step, records observations, computes verdicts and writes Markdown, HTML and JSON reports to `reports/`.
+
+## Known issues encountered during setup
+
+| Issue | Resolution |
+|---|---|
+| MCBSTM32F400 not listed in the board selector | Install STM32F4xx_DFP 2.17.1 from *Previous versions*; 3.x dropped the MCB boards. |
+| Board Support components missing | Fix MDK-Middleware to 7.17.0 in Select Software Packs and untick "use latest". |
+| Pack descriptions failed to load (fatal error on `Geehy.APM32F00x_DFP.pdsc`) | Move the corrupt file out of `%LOCALAPPDATA%\Arm\Packs\.Web`. |
+| Pack Installer started by the MDK installer runs with administrator rights | Close it and reopen Pack Installer from µVision. |
+| `API not available` error when opening a project copied from an older pack example | Correct the API version in the project file, then use *Resolve* in Manage Run-Time Environment. |

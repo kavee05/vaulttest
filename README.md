@@ -1,108 +1,157 @@
 # VaultTest
 
-**A Sovereign Multi-Agent LLM System for Hardware-in-the-Loop Test Generation and Failure Triage of Embedded Firmware**
+## A Sovereign Multi-Agent LLM System for Hardware-in-the-Loop Test Generation and Failure Triage of Embedded Firmware
 
-Final Year Project (SAIA 3122 FYP 1 / FYP 2), Bachelor of Artificial Intelligence, Universiti Teknologi Malaysia
-Student: Kaveetiran A/L Sitambaram (A24AI0038) · Supervisor: Assoc. Prof. Dr. Noor Azurati binti Ahmad@Salleh
+Final Year Project (FYP 1: SAIA 3122, FYP 2), Bachelor of Artificial Intelligence, Faculty of Artificial Intelligence, Universiti Teknologi Malaysia
+
+| | |
+|---|---|
+| Author | Kaveetiran A/L Sitambaram (A24AI0038) |
+| Supervisor | Assoc. Prof. Dr. Noor Azurati binti Ahmad@Salleh |
+| Session | 2026/2027 |
+| Status | FYP 1: proof of concept completed on the target board |
 
 ---
 
-## What it does
+## Overview
 
-An engineer uploads product requirements. VaultTest writes test cases for each requirement, builds and flashes the firmware, runs the tests on a real board through a small test rig, and reports pass or fail per requirement. When a test fails, the AI explains why and suggests a fix. The engineer approves every change. Everything runs offline on local hardware, so no source code leaves the machine.
+Embedded firmware is still tested largely by hand: an engineer reads the requirements, writes test cases, flashes the board, presses buttons and watches the result. Cloud AI tools could automate parts of this, but many organisations cannot send proprietary firmware and requirements to external services.
 
-![Architecture](docs/diagrams/architecture.png)
+VaultTest automates requirements-based testing of embedded firmware on real hardware using language models that run entirely on local machines. Given a set of product requirements, the system:
+
+1. generates a test case for each requirement,
+2. executes the test on the physical board through a hardware-in-the-loop test rig,
+3. decides PASS or FAIL from what is actually observed on the board, and
+4. for failures, produces a diagnosis and a suggested fix for an engineer to review.
+
+No requirement, source code or result leaves the local machine. The test rig only stimulates and observes the board; it never modifies the firmware under test.
+
+![System architecture](docs/diagrams/architecture.png)
+
+## Proof-of-Concept Results (FYP 1)
+
+The FYP 1 proof of concept demonstrates the full chain on the target board: requirement, locally generated test case, execution on the real MCBSTM32F400, verdict and report. Four requirements were tested against two firmware builds: a correct build and a seeded-fault build in which the joystick LEFT and RIGHT directions are deliberately swapped.
+
+| Test case (generated) | Requirement | Correct build | Seeded-fault build |
+|---|---|---|---|
+| TC-REQ-LED-01 | LED LD1 blinks after reset (500 ms on / 500 ms off); LCD shows `LED : RUNNING` | PASS | PASS |
+| TC-REQ-BTN-01 | USER button stops and restarts the blinker | PASS | PASS |
+| TC-REQ-JOY-01 | Joystick LEFT shows `JOY : LEFT` within 200 ms while the blinker keeps running | PASS | FAIL (observed `RIGHT`) |
+| TC-REQ-JOY-02 | Joystick RIGHT shows `JOY : RIGHT` within 200 ms | PASS | FAIL (observed `LEFT`) |
+| **Result** | | **4 / 4 passed** | **2 / 4 passed** |
+
+On the seeded-fault build, the fault was detected by exactly the two test cases that cover the affected behaviour, while the unaffected behaviour continued to pass.
+
+| Correct build | Seeded-fault build |
+|---|---|
+| ![Correct build test run](docs/evidence/2026-12-07_test_run_correct_build.gif) | ![Seeded-fault build test run](docs/evidence/2026-12-07_test_run_bug_build.gif) |
+
+**Configuration**
+
+- Test generation: qwen2.5-coder:3b served by Ollama on the development laptop, network disabled.
+- Execution (FYP 1): a human tester follows the generated steps and records each observation. In FYP 2 this role is taken over by the Raspberry Pi test rig, using the same test case files.
+- Verdict: computed by the executor from the recorded observations, not by the language model.
+
+**Evidence**
+
+| Item | Correct build | Seeded-fault build |
+|---|---|---|
+| Test report | [report](reports/20261207_041418_correct.md) | [report](reports/20261207_044507_bug.md) |
+| Video | [part 1](docs/evidence/2026-12-07_test_run_correct_build_part1.mp4), [part 2](docs/evidence/2026-12-07_test_run_correct_build_part2.mp4) | [part 1](docs/evidence/2026-12-07_test_run_bug_build_part1.mp4), [part 2](docs/evidence/2026-12-07_test_run_bug_build_part2.mp4), [part 3](docs/evidence/2026-12-07_test_run_bug_build_part3.mp4) |
+
+- Generated test cases: [`tests/generated/`](tests/generated)
+- Executor output: [terminal screenshot](docs/evidence/2026-12-07_test_run_terminal_all_pass.png)
+- Firmware build and flash log (0 errors, verify OK): [build log](docs/evidence/2026-12-07_vaulttest_fw_build_log.htm)
+
+**Observation on failure triage**
+
+Test generation was reliable: all four test cases were valid on the first attempt. The language-model summary of the seeded-fault run, however, miscounted the results and attributed the failures to a timing delay rather than to swapped directions. The verdicts themselves were unaffected because they do not depend on the model. This motivates the FYP 2 triage design: counts supplied by code (implemented), firmware source provided to the triage agent through retrieval, and a comparison of model sizes. Details: [Finding F01](docs/findings/F01_triage_summary_wrong.md).
+
+### Board bring-up
+
+Before the proof of concept, the toolchain and local model were verified separately: the Keil Blinky example was built and flashed through the ULINK2 ([video](docs/evidence/2026-12-07_board_blinky_demo.mp4), [verify OK](docs/evidence/2026-12-07_keil_flash_verify_ok.jpg)), and the local model generated a valid test case with the laptop in airplane mode ([screenshot](docs/evidence/2026-12-07_offline_test_generation.png)).
 
 ## Hardware
 
-| Part | Role |
-|---|---|
-| Keil MCBSTM32F400 (STM32F407) | Device under test |
-| ULINK2 + Keil MDK (Windows) | Build and flash |
-| Raspberry Pi 5 | Test controller: GPIO inputs, serial capture, relay, ADC, camera |
-| AMD Ryzen laptop (Vulkan) or UTM lab GPU PC | Local AI node |
+| Component | Role | Phase |
+|---|---|---|
+| Keil MCBSTM32F400 evaluation board (STM32F407IG, Arm Cortex-M4) | Device under test: LEDs, USER button, joystick, colour LCD | FYP 1 |
+| Keil ULINK2 debug adapter | Programming and flashing the board | FYP 1 |
+| Development laptop (AMD Ryzen, Windows 11) | Firmware build, local language model, test execution and reporting | FYP 1 |
+| Raspberry Pi 5 | Test rig controller: drives board inputs through GPIO and optocouplers, captures serial output | FYP 2 |
+| Raspberry Pi Camera Module | Reads LCD text (OCR) and LED state | FYP 2 |
+| USB-RS232 adapter | Serial log capture from the board | FYP 2 |
+| ADS1115 ADC | Analogue measurements, e.g. potentiometer voltage | FYP 2 |
+| UTM FAI HPC (access approved) | Larger local models for comparison experiments | FYP 2 |
+| Infineon PSoC board (subject to supervisor approval) | Second device under test to show board independence | FYP 2 |
+
+How the rig drives the board without mechanical actuators: [`docs/rig_explained.md`](docs/rig_explained.md).
 
 ## Software
 
-| Layer | Tool |
-|---|---|
-| Local LLM | llama.cpp / Ollama with Qwen2.5-Coder |
-| Retrieval | ChromaDB + local embedding model |
-| Agents | Requirements analyser, Test generator, Executor, Repair (fixes tests only), Triage |
-| Orchestration | LangGraph |
-
-## Repository layout
-
-```
-docs/          PRD, diagrams, meeting notes
-requirements/  Sample product requirements (REQ-*)
-firmware/      Board firmware and seeded-fault variants
-rig/           Raspberry Pi test controller scripts
-src/vaulttest/ AI agents, RAG, orchestrator, report
-tests/         Unit tests for VaultTest itself
-eval/          Seeded-fault experiments and results
-```
-
-
-## Run the FYP 1 proof of concept (Windows laptop)
-
-1. `firmware/vaulttest_fw/flash_correct.bat`: build and flash the firmware (blinker + joystick together).
-2. `1_generate_tests.bat`: the local model writes test cases for REQ-LED-01, REQ-BTN-01, REQ-JOY-01, REQ-JOY-02 (offline).
-3. `2_run_tests_correct.bat`: you act as the rig. Follow each step on the board, answer y/n. The local model writes the report (`reports/*.html`).
-4. `firmware/vaulttest_fw/flash_bug.bat`, then `3_run_tests_bug.bat`: same tests on the seeded-bug build. The joystick tests should FAIL.
-
-How the Raspberry Pi takes over the tester's job in FYP 2: [`docs/rig_explained.md`](docs/rig_explained.md).
-
-## Latest results (07/12/2026): first end-to-end test on the real board ✅
-
-Requirement → local AI writes the test (offline) → test run on the real MCBSTM32F400 → PASS/FAIL report written by the local AI. The same 4 AI-generated tests were run on two firmware builds.
-
-| Test (AI-generated) | Requirement | Correct build | Seeded-bug build (LEFT/RIGHT swapped) |
-|---|---|---|---|
-| TC-REQ-LED-01 | Blinker runs after reset (LD1 500 ms on/off, LCD `LED : RUNNING`) | ✅ PASS | ✅ PASS |
-| TC-REQ-BTN-01 | USER button stops and restarts the blinker | ✅ PASS | ✅ PASS |
-| TC-REQ-JOY-01 | Joystick LEFT shows `JOY : LEFT` while the blinker keeps running | ✅ PASS | ❌ FAIL (saw RIGHT) |
-| TC-REQ-JOY-02 | Joystick RIGHT shows `JOY : RIGHT` | ✅ PASS | ❌ FAIL (saw LEFT) |
-| **Total** | | **4/4** | **2/4: the bug was caught by exactly the two tests that cover it** |
-
-Model: qwen2.5-coder:3b on the laptop through Ollama, no internet. Executor in FYP 1: the tester follows the AI's steps by hand; in FYP 2 the Raspberry Pi rig does it ([`docs/rig_explained.md`](docs/rig_explained.md)).
-
-| Correct build | Bug build |
-|---|---|
-| ![Correct build](docs/evidence/2026-12-07_test_run_correct_build.gif) | ![Bug build](docs/evidence/2026-12-07_test_run_bug_build.gif) |
-
-- Correct build videos: [part 1](docs/evidence/2026-12-07_test_run_correct_build_part1.mp4), [part 2](docs/evidence/2026-12-07_test_run_correct_build_part2.mp4); report [`20261207_041418_correct.md`](reports/20261207_041418_correct.md)
-- Bug build videos: [part 1](docs/evidence/2026-12-07_test_run_bug_build_part1.mp4), [part 2](docs/evidence/2026-12-07_test_run_bug_build_part2.mp4), [part 3](docs/evidence/2026-12-07_test_run_bug_build_part3.mp4); report [`20261207_044507_bug.md`](reports/20261207_044507_bug.md)
-- Terminal output: [`2026-12-07_test_run_terminal_all_pass.png`](docs/evidence/2026-12-07_test_run_terminal_all_pass.png)
-- Generated test cases: [`tests/generated/`](tests/generated)
-- Firmware build log (0 errors, Verify OK): [`2026-12-07_vaulttest_fw_build_log.htm`](docs/evidence/2026-12-07_vaulttest_fw_build_log.htm)
-
-**Finding on the AI triage step.** The 3B model's summary of the bug run miscounted (it wrote 3 passed, 1 failed) and blamed "a delay in joystick detection" instead of swapped directions. Test generation was reliable, but diagnosis needs more than the test results. FYP 2 response: pass counts in from code (done), give the triage agent the firmware source through RAG, and compare larger models (7B locally, bigger on the UTM HPC). Full write-up: [`docs/findings/F01`](docs/findings/F01_triage_summary_wrong.md).
-
-## Earlier results (07/12/2026): board bring-up
-
-**Board programmed through the ULINK2 (Keil MCBSTM32F400 running Blinky)**
-
-![Board demo](docs/evidence/2026-12-07_board_blinky_demo.gif)
-
-Full video: [2026-12-07_board_blinky_demo.mp4](docs/evidence/2026-12-07_board_blinky_demo.mp4) · Keil output: [Verify OK](docs/evidence/2026-12-07_keil_flash_verify_ok.jpg)
-
-**Local AI writes a hardware test from a requirement, fully offline (airplane mode on)**
-
-![Offline test generation](docs/evidence/2026-12-07_offline_test_generation.png)
-
-## Progress
-
-See **[PROGRESS.md](PROGRESS.md)** for the live checklist and **[Milestones](../../milestones)** / **[Issues](../../issues)** for tasks.
-
-| Phase | When | Status |
+| Layer | Tool | Phase |
 |---|---|---|
-| 0. Title, proposal, PRD, diagrams | FYP 1 | ✅ Done |
-| 1. Literature review (Chapter 2) | FYP 1 | 🟡 Draft done, awaiting supervisor |
-| 2. Toolchain and board bring-up | FYP 1 | 🟡 Board flashed, local LLM running |
-| 3. System and rig design (Chapter 3) | FYP 1 | 🟡 Draft done, wiring diagram pending |
-| 4. First end-to-end test (blinker + joystick) | FYP 1 | ✅ Correct build 4/4 PASS; bug build 2/4, bug caught |
-| 5. FYP 1 report and presentation | FYP 1 | ⏳ Not started |
-| 6. Full rig and all five agents | FYP 2 | — |
-| 7. Seeded-bug experiments | FYP 2 | — |
-| 8. Final report and demo | FYP 2 | — |
+| Firmware toolchain | Keil MDK 5.43a (µVision), Arm Compiler 6, CMSIS 6.4.0, CMSIS-RTX5 RTOS | FYP 1 |
+| Board support | Keil::STM32F4xx_DFP 2.17.1, Keil::MDK-Middleware 7.17.0 (LED, Buttons, Joystick, Graphic LCD) | FYP 1 |
+| Local model runtime | Ollama | FYP 1 |
+| Language model | Qwen2.5-Coder 3B (7B and larger models to be compared) | FYP 1 |
+| Implementation | Python 3, PyYAML, Requests | FYP 1 |
+| Test generator | `src/vaulttest/generate_test.py`: requirement to validated test case, local host enforced | FYP 1 |
+| Executor and report | `src/vaulttest/run_manual.py`: guided execution, verdicts, Markdown/HTML/JSON report | FYP 1 |
+| Retrieval (RAG) | ChromaDB with a local embedding model over firmware source and datasheets | FYP 2 |
+| Agents | Requirements analyser, test generator, executor, test repair, failure triage | FYP 2 |
+| Orchestration | LangGraph, with an audit log of every agent action | FYP 2 |
+| Rig control | Python on Raspberry Pi OS (GPIO, serial, camera, OCR) | FYP 2 |
+| Dashboard | Streamlit on localhost: requirements, live results, traceability report, approve/reject fixes | FYP 2 |
+
+## Reproducing the Proof of Concept
+
+Requirements: Windows laptop with Keil MDK 5.43a and the packs above, ULINK2 connected to the MCBSTM32F400, Python 3 (`pip install -r requirements.txt`), Ollama with `qwen2.5-coder:3b` pulled. Full setup notes: [`docs/setup_fyp1_poc.md`](docs/setup_fyp1_poc.md).
+
+| Step | Script | Action |
+|---|---|---|
+| 1 | `firmware/vaulttest_fw/flash_correct.bat` | Builds the firmware with the fault disabled and flashes it through the ULINK2. Close µVision first. |
+| 2 | `1_generate_tests.bat` | The local model generates test cases for REQ-LED-01, REQ-BTN-01, REQ-JOY-01 and REQ-JOY-02 into `tests/generated/`. |
+| 3 | `2_run_tests_correct.bat` | Runs the test cases on the correct build. The executor prompts for each step and observation, then writes the report to `reports/`. |
+| 4 | `firmware/vaulttest_fw/flash_bug.bat` | Builds the seeded-fault firmware (LCD header shows `BUG BUILD`) and flashes it. |
+| 5 | `3_run_tests_bug.bat` | Runs the same test cases on the seeded-fault build. |
+| 6 | `firmware/vaulttest_fw/flash_correct.bat` | Restores the correct firmware. |
+
+## Repository Structure
+
+```
+boards/          Board adapter: inputs, observations and actions available on the MCBSTM32F400
+requirements/    Product requirements (REQ-*.yaml)
+firmware/        Firmware under test (Keil µVision project, correct and seeded-fault builds)
+src/vaulttest/   Test generator, executor and report; agents, RAG and orchestrator (FYP 2)
+tests/generated/ Test cases generated by the local model
+reports/         Test reports from runs on the board
+docs/            PRD, diagrams, schedule, setup notes, findings, evidence
+notebooks/       Colab notebook for model experiments on public samples
+rig/             Raspberry Pi rig software (FYP 2)
+eval/            Seeded-fault experiments (FYP 2)
+```
+
+## Project Status
+
+| Phase | Scope | Status |
+|---|---|---|
+| 0 | Title, proposal, PRD, architecture | Completed |
+| 1 | Literature review (Chapter 2) | Draft submitted to supervisor, discussion 07/12/2026 |
+| 2 | Toolchain and board bring-up | Completed |
+| 3 | Methodology and system design (Chapters 3 and 4) | Draft submitted; rig wiring design in progress |
+| 4 | Proof of concept on the board | Completed: correct build 4/4, seeded-fault build 2/4 |
+| 5 | FYP 1 report, poster and presentation | Week 11 to 16 |
+| 6 | Raspberry Pi rig and the five agents | FYP 2 |
+| 7 | Seeded-fault experiments and model comparison | FYP 2 |
+| 8 | Final report and demonstration | FYP 2 |
+
+Detailed progress: [PROGRESS.md](PROGRESS.md). FYP 1 schedule: [docs/fyp1_schedule.md](docs/fyp1_schedule.md). Findings: [docs/findings](docs/findings/README.md).
+
+## Declaration on the Use of AI Tools
+
+The project concept, system design, choice of hardware and methods, board setup, test execution and all decisions recorded in this repository are the author's own. An AI assistant (Claude, Anthropic) was used as a support tool for repetitive and mechanical work, such as drafting boilerplate code and scripts, formatting documentation, converting evidence videos and checking build configurations. All AI-assisted output was reviewed, tested on the hardware and accepted or corrected by the author. This use will also be declared in the FYP report according to UTM and faculty guidelines.
+
+## Acknowledgements
+
+Keil MCBSTM32F400 board and ULINK2 provided by the supervisor. The firmware project is based on the Keil MCBSTM32F400 Demo example (Arm Limited, BSD-3-Clause).
