@@ -30,21 +30,44 @@ No requirement, source code or result leaves the local machine. The test rig onl
 
 ## Proof-of-Concept Results (FYP 1)
 
-The FYP 1 proof of concept demonstrates the full chain on the target board: requirement, locally generated test case, execution on the real MCBSTM32F400, verdict and report. Four requirements were tested against two firmware builds: a correct build and a seeded-fault build in which the joystick LEFT and RIGHT directions are deliberately swapped.
+The FYP 1 proof of concept demonstrates the full chain on the target board: requirement, locally generated test case, execution on the real MCBSTM32F400, verdict and report. The same four generated test cases were run against two firmware builds: a correct build, and a seeded-fault build in which the joystick LEFT and RIGHT directions are deliberately swapped.
+
+The four test cases have two roles:
+
+- **Fault-detection tests** (joystick): cover the behaviour that contains the seeded fault. They should pass on the correct build and fail on the faulty build.
+- **Control tests** (LED blinker and USER button): cover behaviour that the fault does not touch. They confirm that the board, firmware, test generator and executor work end to end, and that a fault in one feature is not reported against unrelated features. They should pass on both builds.
+
+### Fault detection: joystick
+
+| Test case (generated) | Requirement | Correct build | Seeded-fault build |
+|---|---|---|---|
+| TC-REQ-JOY-01 | Joystick LEFT shows `JOY : LEFT` within 200 ms while the blinker keeps running | PASS | FAIL (observed `JOY : RIGHT`) |
+| TC-REQ-JOY-02 | Joystick RIGHT shows `JOY : RIGHT` within 200 ms | PASS | FAIL (observed `JOY : LEFT`) |
+
+![Seeded-fault build: pushing LEFT shows RIGHT, pushing RIGHT shows LEFT](docs/evidence/2026-12-07_fault_build_joystick.gif)
+
+*Seeded-fault build (LCD header `BUG BUILD`): pushing the joystick LEFT displays `RIGHT`, and pushing RIGHT displays `LEFT`. Both fault-detection tests fail.*
+
+### Control tests: blinker and USER button
 
 | Test case (generated) | Requirement | Correct build | Seeded-fault build |
 |---|---|---|---|
 | TC-REQ-LED-01 | LED LD1 blinks after reset (500 ms on / 500 ms off); LCD shows `LED : RUNNING` | PASS | PASS |
 | TC-REQ-BTN-01 | USER button stops and restarts the blinker | PASS | PASS |
-| TC-REQ-JOY-01 | Joystick LEFT shows `JOY : LEFT` within 200 ms while the blinker keeps running | PASS | FAIL (observed `RIGHT`) |
-| TC-REQ-JOY-02 | Joystick RIGHT shows `JOY : RIGHT` within 200 ms | PASS | FAIL (observed `LEFT`) |
-| **Result** | | **4 / 4 passed** | **2 / 4 passed** |
 
-On the seeded-fault build, the fault was detected by exactly the two test cases that cover the affected behaviour, while the unaffected behaviour continued to pass.
+![Correct build: USER button stops and restarts the blinker](docs/evidence/2026-12-07_correct_build_control_tests.gif)
 
-| Correct build | Seeded-fault build |
-|---|---|
-| ![Correct build test run](docs/evidence/2026-12-07_test_run_correct_build.gif) | ![Seeded-fault build test run](docs/evidence/2026-12-07_test_run_bug_build.gif) |
+*Correct build: the USER button toggles the LCD between `LED : STOPPED` and `LED : RUNNING`.*
+
+### Summary
+
+| | Correct build | Seeded-fault build |
+|---|---|---|
+| Fault-detection tests | 2 / 2 passed | 0 / 2 passed |
+| Control tests | 2 / 2 passed | 2 / 2 passed |
+| **Total** | **4 / 4** | **2 / 4** |
+
+The seeded fault was detected by exactly the tests that cover the affected behaviour, while the control tests continued to pass.
 
 **Configuration**
 
@@ -56,8 +79,8 @@ On the seeded-fault build, the fault was detected by exactly the two test cases 
 
 | Item | Correct build | Seeded-fault build |
 |---|---|---|
-| Test report | [report](reports/20261207_041418_correct.md) | [report](reports/20261207_044507_bug.md) |
-| Video | [part 1](docs/evidence/2026-12-07_test_run_correct_build_part1.mp4), [part 2](docs/evidence/2026-12-07_test_run_correct_build_part2.mp4) | [part 1](docs/evidence/2026-12-07_test_run_bug_build_part1.mp4), [part 2](docs/evidence/2026-12-07_test_run_bug_build_part2.mp4), [part 3](docs/evidence/2026-12-07_test_run_bug_build_part3.mp4) |
+| Test report | [report](reports/20261207_041418_correct.md) | [report with reviewer remarks](reports/20261207_044507_bug.md) |
+| Video | [part 1](docs/evidence/2026-12-07_test_run_correct_build_part1.mp4), [part 2](docs/evidence/2026-12-07_test_run_correct_build_part2.mp4) | [part 1](docs/evidence/2026-12-07_test_run_bug_build_part1.mp4), [part 2 (joystick)](docs/evidence/2026-12-07_test_run_bug_build_part2.mp4), [part 3](docs/evidence/2026-12-07_test_run_bug_build_part3.mp4) |
 
 - Generated test cases: [`tests/generated/`](tests/generated)
 - Executor output: [terminal screenshot](docs/evidence/2026-12-07_test_run_terminal_all_pass.png)
@@ -147,10 +170,6 @@ eval/            Seeded-fault experiments (FYP 2)
 | 8 | Final report and demonstration | FYP 2 |
 
 Detailed progress: [PROGRESS.md](PROGRESS.md). FYP 1 schedule: [docs/fyp1_schedule.md](docs/fyp1_schedule.md). Findings: [docs/findings](docs/findings/README.md).
-
-## Declaration on the Use of AI Tools
-
-The project concept, system design, choice of hardware and methods, board setup, test execution and all decisions recorded in this repository are the author's own. An AI assistant (Claude, Anthropic) was used as a support tool for repetitive and mechanical work, such as drafting boilerplate code and scripts, formatting documentation, converting evidence videos and checking build configurations. All AI-assisted output was reviewed, tested on the hardware and accepted or corrected by the author. This use will also be declared in the FYP report according to UTM and faculty guidelines.
 
 ## Acknowledgements
 

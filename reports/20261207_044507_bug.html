@@ -17,4 +17,18 @@ TC-REQ-JOY-01: Expected the LCD to show &quot;JOY : LEFT&quot; within 200 ms. Th
 TC-REQ-JOY-02: Expected the LCD to show &quot;JOY : RIGHT&quot; within 200 ms. The tester saw &quot;left&quot; instead. The most likely cause is a delay in the joystick detection logic in the firmware.
 
 Recommendation: Review the joystick detection logic in the firmware to ensure it is functioning correctly and that the delay is set appropriately.</pre>
+<hr><h2>Reviewer remarks (added after the run by the author)</h2>
+<p>The test verdicts above are correct: both joystick tests failed on the seeded-fault build and both control tests passed, giving <b>2 / 4 passed</b>. These verdicts are computed by the executor from the tester's observations, not by the language model.</p>
+<p>The <b>AI summary above is incorrect</b> and is kept unchanged as a record of the model's output.</p>
+<table><tr><th></th><th>Actual</th><th>AI summary</th></tr>
+<tr><td>Result</td><td>2 passed, 2 failed</td><td>"3 passed, 1 failed"</td></tr>
+<tr><td>Cause</td><td>Joystick LEFT and RIGHT swapped in the firmware (SEED_BUG = 1)</td><td>"A delay in the joystick detection logic"</td></tr></table>
+<p>Reasons:</p><ol>
+<li><b>Small model.</b> qwen2.5-coder:3b handles structured output (test cases) well but reasons poorly across several results.</li>
+<li><b>Counting was left to the model.</b> Language models count unreliably; the executor already had the counts but did not supply them.</li>
+<li><b>No firmware source provided.</b> The model saw only the test results, so it guessed the cause instead of reading the code.</li>
+<li><b>Bias towards the requirement wording.</b> Both requirements mention "within 200 ms", so the model suggested a timing delay although timing was correct.</li>
+<li><b>Failures treated separately.</b> LEFT showing RIGHT and RIGHT showing LEFT indicate a swap; the model did not connect the two failures.</li>
+<li><b>Brief tester notes.</b> The observations were recorded as "right" and "left"; a full description gives the model more context.</li></ol>
+<p>Actions: counts are now computed by the executor and supplied to the model. Retrieval over the firmware source, a fuller observation prompt and a comparison of model sizes are planned for FYP 2. Full write-up: docs/findings/F01_triage_summary_wrong.md.</p>
 </body></html>
