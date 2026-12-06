@@ -52,7 +52,7 @@ Tick a box when a task is done and commit. Latest update at the top of the log.
 - [x] Demo video recorded
 
 ## Phase 5 · FYP 1 submission
-- [ ] Chapter 1 Introduction
+- [ ] Chapter 1 Introduction (schedule: `docs/fyp1_schedule.md`)
 - [ ] FYP 1 report compiled (Chapters 1 to 3 + PoC results)
 - [ ] Presentation slides
 - [ ] Logbook up to date
