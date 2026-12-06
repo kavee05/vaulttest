@@ -44,9 +44,12 @@ The four test cases have two roles:
 | TC-REQ-JOY-01 | Joystick LEFT shows `JOY : LEFT` within 200 ms while the blinker keeps running | PASS | FAIL (observed `JOY : RIGHT`) |
 | TC-REQ-JOY-02 | Joystick RIGHT shows `JOY : RIGHT` within 200 ms | PASS | FAIL (observed `JOY : LEFT`) |
 
-![Seeded-fault build: pushing LEFT shows RIGHT, pushing RIGHT shows LEFT](docs/evidence/2026-12-07_fault_build_joystick.gif)
+| Correct build | Seeded-fault build |
+|---|---|
+| *Video of the joystick test on the correct build to be added* | ![Seeded-fault build joystick test](docs/evidence/2026-12-07_fault_build_joystick.gif) |
+| Pushing LEFT shows `JOY : LEFT`; pushing RIGHT shows `JOY : RIGHT`. | Pushing LEFT shows `JOY : RIGHT`; pushing RIGHT shows `JOY : LEFT`. Both tests fail. |
 
-*Seeded-fault build (LCD header `BUG BUILD`): pushing the joystick LEFT displays `RIGHT`, and pushing RIGHT displays `LEFT`. Both fault-detection tests fail.*
+The seeded fault affects the joystick only, so these are the only tests whose result differs between the two builds.
 
 ### Control tests: blinker and USER button
 
@@ -55,9 +58,10 @@ The four test cases have two roles:
 | TC-REQ-LED-01 | LED LD1 blinks after reset (500 ms on / 500 ms off); LCD shows `LED : RUNNING` | PASS | PASS |
 | TC-REQ-BTN-01 | USER button stops and restarts the blinker | PASS | PASS |
 
-![Correct build: USER button stops and restarts the blinker](docs/evidence/2026-12-07_correct_build_control_tests.gif)
-
-*Correct build: the USER button toggles the LCD between `LED : STOPPED` and `LED : RUNNING`.*
+| Correct build | Seeded-fault build |
+|---|---|
+| ![Correct build control tests](docs/evidence/2026-12-07_correct_build_control_tests.gif) | ![Seeded-fault build control tests](docs/evidence/2026-12-07_fault_build_control_tests.gif) |
+| LD1 blinks; the USER button toggles `LED : STOPPED` and `LED : RUNNING`. | Same behaviour as the correct build (LCD header `BUG BUILD`). The fault does not affect the blinker or the button. |
 
 ### Summary
 
