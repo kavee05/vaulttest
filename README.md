@@ -43,6 +43,19 @@ tests/         Unit tests for VaultTest itself
 eval/          Seeded-fault experiments and results
 ```
 
+
+## Latest results (07/12/2026)
+
+**Board programmed through the ULINK2 (Keil MCBSTM32F400 running Blinky)**
+
+![Board demo](docs/evidence/2026-12-07_board_blinky_demo.gif)
+
+Full video: [2026-12-07_board_blinky_demo.mp4](docs/evidence/2026-12-07_board_blinky_demo.mp4) · Keil output: [Verify OK](docs/evidence/2026-12-07_keil_flash_verify_ok.jpg)
+
+**Local AI writes a hardware test from a requirement, fully offline (airplane mode on)**
+
+![Offline test generation](docs/evidence/2026-12-07_offline_test_generation.png)
+
 ## Progress
 
 See **[PROGRESS.md](PROGRESS.md)** for the live checklist and **[Milestones](../../milestones)** / **[Issues](../../issues)** for tasks.
