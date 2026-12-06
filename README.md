@@ -77,7 +77,7 @@ Model: qwen2.5-coder:3b on the laptop through Ollama, no internet. Executor in F
 - Generated test cases: [`tests/generated/`](tests/generated)
 - Firmware build log (0 errors, Verify OK): [`2026-12-07_vaulttest_fw_build_log.htm`](docs/evidence/2026-12-07_vaulttest_fw_build_log.htm)
 
-**Finding on the AI triage step.** The 3B model's summary of the bug run miscounted (it wrote 3 passed, 1 failed) and blamed "a delay in joystick detection" instead of swapped directions. Test generation was reliable, but diagnosis needs more than the test results. FYP 2 response: pass counts in from code (done), give the triage agent the firmware source through RAG, and compare larger models (7B locally, bigger on the UTM HPC).
+**Finding on the AI triage step.** The 3B model's summary of the bug run miscounted (it wrote 3 passed, 1 failed) and blamed "a delay in joystick detection" instead of swapped directions. Test generation was reliable, but diagnosis needs more than the test results. FYP 2 response: pass counts in from code (done), give the triage agent the firmware source through RAG, and compare larger models (7B locally, bigger on the UTM HPC). Full write-up: [`docs/findings/F01`](docs/findings/F01_triage_summary_wrong.md).
 
 ## Earlier results (07/12/2026): board bring-up
 
