@@ -1,0 +1,22 @@
+id: TC-REQ-JOY-02
+requirement: REQ-JOY-02
+purpose: Verify that the joystick RIGHT shows on the LCD within 200 ms.
+steps:
+- action: reset_board
+- action: press
+  input: joystick_right
+  hold_ms: 100
+- action: release
+  input: joystick_right
+- action: wait_ms
+  value: 200
+checks:
+- source: lcd_text
+  contains: 'JOY : RIGHT'
+  within_ms: 200
+_meta:
+  model: qwen2.5-coder:3b
+  host: http://localhost:11434
+  seconds: 29.2
+  valid: true
+  errors: []

@@ -1,0 +1,20 @@
+id: TC-REQ-LED-01
+requirement: REQ-LED-01
+purpose: 'Verify that the LED blinks continuously and the LCD displays ''LED : RUNNING''
+  after reset.'
+steps:
+- action: reset_board
+- action: wait_ms
+  value: 1000
+checks:
+- source: led_state
+  contains: blinking
+  period_ms: 1000
+- source: lcd_text
+  contains: 'LED : RUNNING'
+_meta:
+  model: qwen2.5-coder:3b
+  host: http://localhost:11434
+  seconds: 42.8
+  valid: true
+  errors: []

@@ -53,7 +53,31 @@ eval/          Seeded-fault experiments and results
 
 How the Raspberry Pi takes over the tester's job in FYP 2: [`docs/rig_explained.md`](docs/rig_explained.md).
 
-## Latest results (07/12/2026)
+## Latest results (07/12/2026): first end-to-end test on the real board ✅
+
+Requirement → local AI writes the test (offline) → test run on the real MCBSTM32F400 → PASS/FAIL report written by the local AI.
+
+| Test (AI-generated) | Requirement | Result |
+|---|---|---|
+| TC-REQ-LED-01 | Blinker runs after reset (LD1 500 ms on/off, LCD `LED : RUNNING`) | ✅ PASS |
+| TC-REQ-BTN-01 | USER button stops and restarts the blinker | ✅ PASS |
+| TC-REQ-JOY-01 | Joystick LEFT shows `JOY : LEFT` while the blinker keeps running | ✅ PASS |
+| TC-REQ-JOY-02 | Joystick RIGHT shows `JOY : RIGHT` | ✅ PASS |
+
+**4/4 passed** on the correct firmware build. Model: qwen2.5-coder:3b on the laptop through Ollama, no internet. Executor in FYP 1: the tester follows the AI's steps by hand; in FYP 2 the Raspberry Pi rig does it.
+
+![Test run on the board](docs/evidence/2026-12-07_test_run_correct_build.gif)
+
+- Video, part 1: [`2026-12-07_test_run_correct_build_part1.mp4`](docs/evidence/2026-12-07_test_run_correct_build_part1.mp4)
+- Video, part 2: [`2026-12-07_test_run_correct_build_part2.mp4`](docs/evidence/2026-12-07_test_run_correct_build_part2.mp4)
+- Test report: [`reports/20261207_041418_correct.md`](reports/20261207_041418_correct.md) (HTML and JSON copies in `reports/`)
+- Terminal output: [`2026-12-07_test_run_terminal_all_pass.png`](docs/evidence/2026-12-07_test_run_terminal_all_pass.png)
+- Generated test cases: [`tests/generated/`](tests/generated)
+- Firmware build log (0 errors, Verify OK): [`2026-12-07_vaulttest_fw_build_log.htm`](docs/evidence/2026-12-07_vaulttest_fw_build_log.htm)
+
+Next: run the same tests on the seeded-bug build (`flash_bug.bat`) to show the joystick tests FAIL and the AI explains why.
+
+## Earlier results (07/12/2026): board bring-up
 
 **Board programmed through the ULINK2 (Keil MCBSTM32F400 running Blinky)**
 
@@ -75,7 +99,7 @@ See **[PROGRESS.md](PROGRESS.md)** for the live checklist and **[Milestones](../
 | 1. Literature review (Chapter 2) | FYP 1 | 🟡 Draft done, awaiting supervisor |
 | 2. Toolchain and board bring-up | FYP 1 | 🟡 Board flashed, local LLM running |
 | 3. System and rig design (Chapter 3) | FYP 1 | 🟡 Draft done, wiring diagram pending |
-| 4. First end-to-end test (blinker + joystick) | FYP 1 | 🟡 Firmware flashed, manual test run next |
+| 4. First end-to-end test (blinker + joystick) | FYP 1 | ✅ 4/4 PASS on the board; bug-build run next |
 | 5. FYP 1 report and presentation | FYP 1 | ⏳ Not started |
 | 6. Full rig and all five agents | FYP 2 | — |
 | 7. Seeded-bug experiments | FYP 2 | — |

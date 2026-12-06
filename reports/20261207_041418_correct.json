@@ -1,0 +1,82 @@
+{
+  "started": "2026-12-07 04:14:18",
+  "build": "correct",
+  "board": "Keil MCBSTM32F400",
+  "model": "qwen2.5-coder:3b",
+  "host": "http://localhost:11434",
+  "executor": "Human tester following the AI-generated steps (FYP 1). Raspberry Pi rig in FYP 2.",
+  "results": [
+    {
+      "test": "TC-REQ-BTN-01",
+      "requirement": "REQ-BTN-01",
+      "requirement_text": "While LD1 is blinking, pressing the USER button stops the blinking (LD1 off) and the LCD shows \"LED : STOPPED\". Pressing USER again restarts the blinking and the LCD shows \"LED : RUNNING\".",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": "Does the LCD show \"LED : STOPPED\"?",
+          "pass": true,
+          "seen": ""
+        },
+        {
+          "check": "Does the LCD show \"LED : RUNNING\"?",
+          "pass": true,
+          "seen": ""
+        }
+      ],
+      "seconds": 208.8
+    },
+    {
+      "test": "TC-REQ-JOY-01",
+      "requirement": "REQ-JOY-01",
+      "requirement_text": "When the joystick is pushed LEFT, the LCD shows \"JOY : LEFT\" within 200 ms. The blinker keeps running at the same time.",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": "Does the LCD show \"JOY : LEFT\"? (straight away, within 200 ms)",
+          "pass": true,
+          "seen": ""
+        },
+        {
+          "check": "Is LED LD1 blinking?",
+          "pass": true,
+          "seen": ""
+        }
+      ],
+      "seconds": 229.0
+    },
+    {
+      "test": "TC-REQ-JOY-02",
+      "requirement": "REQ-JOY-02",
+      "requirement_text": "When the joystick is pushed RIGHT, the LCD shows \"JOY : RIGHT\" within 200 ms.",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": "Does the LCD show \"JOY : RIGHT\"? (straight away, within 200 ms)",
+          "pass": true,
+          "seen": ""
+        }
+      ],
+      "seconds": 36.3
+    },
+    {
+      "test": "TC-REQ-LED-01",
+      "requirement": "REQ-LED-01",
+      "requirement_text": "After the board is reset, LED LD1 blinks continuously, 500 ms on and 500 ms off, and the LCD shows \"LED : RUNNING\".",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": "Is LED LD1 blinking?",
+          "pass": true,
+          "seen": ""
+        },
+        {
+          "check": "Does the LCD show \"LED : RUNNING\"?",
+          "pass": true,
+          "seen": ""
+        }
+      ],
+      "seconds": 17.0
+    }
+  ],
+  "ai_summary": "Overall result: All tests passed.\n\nNo failed tests found.\n\nRecommendation: The board passed all hardware tests, and the firmware meets the requirements specified in the test cases."
+}

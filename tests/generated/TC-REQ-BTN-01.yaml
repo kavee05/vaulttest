@@ -1,0 +1,30 @@
+id: TC-REQ-BTN-01
+requirement: REQ-BTN-01
+purpose: Verify that pressing the USER button stops and restarts the blinker.
+steps:
+- action: reset_board
+- action: press
+  input: button_user
+  hold_ms: 100
+- action: release
+  input: button_user
+- action: wait_ms
+  value: 1000
+- action: press
+  input: button_user
+  hold_ms: 100
+- action: release
+  input: button_user
+checks:
+- source: lcd_text
+  contains: 'LED : STOPPED'
+  after: first press
+- source: lcd_text
+  contains: 'LED : RUNNING'
+  after: second press
+_meta:
+  model: qwen2.5-coder:3b
+  host: http://localhost:11434
+  seconds: 41.4
+  valid: true
+  errors: []

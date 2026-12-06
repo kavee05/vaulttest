@@ -43,13 +43,13 @@ Tick a box when a task is done and commit. Latest update at the top of the log.
 ## Phase 4 · First end-to-end test (proof of concept)
 - [x] Firmware with blinker + joystick running together (`firmware/vaulttest_fw`), built and flashed
 - [x] Manual executor: tester follows the AI's steps, local AI writes the report (`src/vaulttest/run_manual.py`)
-- [ ] Run all 4 tests on the correct build and record video
+- [x] Run all 4 tests on the correct build and record video (4/4 PASS)
 - [ ] Pi script presses joystick LEFT and reads the LCD (FYP 2)
-- [ ] Hand-written test passes on the real board
+- [x] AI-generated tests pass on the real board
 - [x] LLM generates the same test from the requirement
 - [x] Seeded-bug build ready (LEFT/RIGHT swapped, `flash_bug.bat`)
 - [ ] Run the tests on the bug build and see REQ-JOY-01/02 fail
-- [ ] Demo video recorded
+- [x] Demo video recorded
 
 ## Phase 5 · FYP 1 submission
 - [ ] Chapter 1 Introduction
@@ -69,6 +69,7 @@ Tick a box when a task is done and commit. Latest update at the top of the log.
 ---
 
 ## Log
+- **07/12/2026 04:14** — First end-to-end run: 4 AI-generated tests (LED, USER button, joystick LEFT, joystick RIGHT) run on the board, 4/4 PASS. Report written by the local model offline. Videos, report and generated tests committed.
 - **07/12/2026 (night)** — VaultTest firmware written (blinker + joystick as two RTOS threads, optional seeded bug), built 0 errors and flashed via ULINK2 (Verify OK). Requirements updated to match. Manual executor and local AI report added. Rig explanation in `docs/rig_explained.md`.
 - **07/12/2026** — Keil MDK 5.43a installed; Blinky (DFP 2.17.1, MDK-Middleware 7.17.0) built and flashed via ULINK2 (Verify OK). Ollama + qwen2.5-coder:3b generated a valid TC for REQ-JOY-01 in 36.7 s with airplane mode on. Evidence in `docs/evidence/`.
 - **24/11/2026** — Chapter 3 first draft written (framework, requirements, design, evaluation plan, schedule).

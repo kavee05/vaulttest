@@ -17,4 +17,3 @@ firmware/**/DebugConfig/
 firmware/**/*.uvguix*
 firmware/**/build_log.txt
 firmware/**/flash_log.txt
-reports/*.json

@@ -1,0 +1,25 @@
+id: TC-REQ-JOY-01
+requirement: REQ-JOY-01
+purpose: 'Verify that pressing the joystick LEFT shows ''JOY : LEFT'' on the LCD within
+  200 ms.'
+steps:
+- action: reset_board
+- action: press
+  input: joystick_left
+  hold_ms: 100
+- action: release
+  input: joystick_left
+- action: wait_ms
+  value: 200
+checks:
+- source: lcd_text
+  contains: 'JOY : LEFT'
+  within_ms: 200
+- source: led_state
+  contains: blinking
+_meta:
+  model: qwen2.5-coder:3b
+  host: http://localhost:11434
+  seconds: 33.9
+  valid: true
+  errors: []
