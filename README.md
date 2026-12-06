@@ -46,8 +46,8 @@ The four test cases have two roles:
 
 | Correct build | Seeded-fault build |
 |---|---|
-| *Video of the joystick test on the correct build to be added* | ![Seeded-fault build joystick test](docs/evidence/2026-12-07_fault_build_joystick.gif) |
-| Pushing LEFT shows `JOY : LEFT`; pushing RIGHT shows `JOY : RIGHT`. | Pushing LEFT shows `JOY : RIGHT`; pushing RIGHT shows `JOY : LEFT`. Both tests fail. |
+| ![Correct build joystick test](docs/evidence/2026-12-07_correct_build_joystick.gif) | ![Seeded-fault build joystick test](docs/evidence/2026-12-07_fault_build_joystick.gif) |
+| Pushing the joystick shows the correct direction (`JOY : LEFT` for LEFT). Both tests pass. | Pushing LEFT shows `JOY : RIGHT`; pushing RIGHT shows `JOY : LEFT`. Both tests fail. |
 
 The seeded fault affects the joystick only, so these are the only tests whose result differs between the two builds.
 
@@ -84,7 +84,7 @@ The seeded fault was detected by exactly the tests that cover the affected behav
 | Item | Correct build | Seeded-fault build |
 |---|---|---|
 | Test report | [report](reports/20261207_041418_correct.md) | [report with reviewer remarks](reports/20261207_044507_bug.md) |
-| Video | [part 1](docs/evidence/2026-12-07_test_run_correct_build_part1.mp4), [part 2](docs/evidence/2026-12-07_test_run_correct_build_part2.mp4) | [part 1](docs/evidence/2026-12-07_test_run_bug_build_part1.mp4), [part 2 (joystick)](docs/evidence/2026-12-07_test_run_bug_build_part2.mp4), [part 3](docs/evidence/2026-12-07_test_run_bug_build_part3.mp4) |
+| Video | [part 1](docs/evidence/2026-12-07_test_run_correct_build_part1.mp4), [part 2](docs/evidence/2026-12-07_test_run_correct_build_part2.mp4), [part 3 (joystick)](docs/evidence/2026-12-07_test_run_correct_build_part3_joystick.mp4) | [part 1](docs/evidence/2026-12-07_test_run_bug_build_part1.mp4), [part 2 (joystick)](docs/evidence/2026-12-07_test_run_bug_build_part2.mp4), [part 3](docs/evidence/2026-12-07_test_run_bug_build_part3.mp4) |
 
 - Generated test cases: [`tests/generated/`](tests/generated)
 - Executor output: [terminal screenshot](docs/evidence/2026-12-07_test_run_terminal_all_pass.png)
