@@ -1,0 +1,10 @@
+id: REQ-BTN-01
+title: USER button stops and starts the running light
+description: While the running light is active, pressing the USER button stops it. Pressing the USER button again starts it again.
+expected:
+  - observe: led_state
+    equals: "stopped"
+    after: "first press"
+  - observe: led_state
+    contains: "running"
+    after: "second press"

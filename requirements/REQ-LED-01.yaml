@@ -1,0 +1,7 @@
+id: REQ-LED-01
+title: Running light after reset
+description: After the board is reset, the LEDs light up one after another as a running light, moving to the next LED every 500 ms.
+expected:
+  - observe: led_state
+    contains: "running"
+    period_ms: 500
