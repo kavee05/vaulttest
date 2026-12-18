@@ -24,7 +24,9 @@ VaultTest automates requirements-based testing of embedded firmware on real hard
 3. decides PASS or FAIL from what is actually observed on the board, and
 4. for failures, produces a diagnosis and a suggested fix for an engineer to review.
 
-No requirement, source code or result leaves the local machine. The test rig only stimulates and observes the board; it never modifies the firmware under test.
+No requirement, source code or result leaves the local machine.
+
+The system is demonstrated on a traffic light controller with a pedestrian crossing running on the Keil MCBSTM32F400 board. Black box functional tests check the colour sequence and timing on the real board, and white box analysis of the firmware code and pin map locates faults, including hardware-related faults such as a wrong pin number. The test rig only stimulates and observes the board; it never modifies the firmware under test.
 
 ![System architecture](docs/diagrams/architecture.png)
 
@@ -164,10 +166,11 @@ eval/            Seeded-fault experiments (FYP 2)
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Title, proposal, PRD, architecture | Completed |
-| 1 | Literature review (Chapter 2) | Draft submitted to supervisor, discussion 07/12/2026 |
+| 1 | Literature review (Chapter 2) | Revised after supervisor review, 18/12/2026 |
 | 2 | Toolchain and board bring-up | Completed |
-| 3 | Methodology and system design (Chapters 3 and 4) | Draft submitted; rig wiring design in progress |
+| 3 | Methodology and system design (Chapters 3 and 4) | Chapter 3 revised to the UTM template; Chapter 4 in progress |
 | 4 | Proof of concept on the board | Completed: correct build 4/4, seeded-fault build 2/4 |
+| 4b | Traffic light case study with black box and white box AI testing, dashboard | FYP 1, in progress |
 | 5 | FYP 1 report, poster and presentation | Week 11 to 16 |
 | 6 | Raspberry Pi rig and the five agents | FYP 2 |
 | 7 | Seeded-fault experiments and model comparison | FYP 2 |

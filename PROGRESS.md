@@ -4,7 +4,7 @@ VaultTest: A Sovereign Multi-Agent LLM System for Hardware-in-the-Loop Test Gene
 
 Kaveetiran A/L Sitambaram (A24AI0038) · Supervisor: Assoc. Prof. Dr. Noor Azurati binti Ahmad@Salleh
 
-Last updated: 07/12/2026 (FYP 1, Week 9)
+Last updated: 18/12/2026 (FYP 1, Week 10)
 
 ## Summary
 
@@ -13,8 +13,9 @@ Last updated: 07/12/2026 (FYP 1, Week 9)
 | 0 | Title, proposal and design documents | Weeks 1–4 | Completed |
 | 1 | Literature review (Chapter 2) | Weeks 5–6 | Draft submitted, pending supervisor review |
 | 2 | Toolchain and board bring-up | Week 8 | Completed |
-| 3 | Methodology and system design (Chapters 3 and 4) | Weeks 6–10 | Draft submitted, pending supervisor review |
+| 3 | Methodology and system design (Chapters 3 and 4) | Weeks 6–11 | Chapter 3 revised to template; Chapter 4 in progress |
 | 4 | Proof of concept on the board | Weeks 8–9 | Completed |
+| 4b | Traffic light case study: firmware, fault builds, black box and white box AI testing, dashboard | Weeks 10–13 | Planned |
 | 5 | FYP 1 report, poster and presentation | Weeks 10–17 | Not started |
 | 6 | FYP 2 implementation and evaluation | Next semester | Planned |
 
@@ -35,7 +36,7 @@ Last updated: 07/12/2026 (FYP 1, Week 9)
 | Literature search, 2021–2026 (embedded and HIL testing, requirements-based testing, LLM test generation, multi-agent systems, RAG for code, local and sovereign AI, LLM fault diagnosis) | Completed | 29 sources |
 | Literature matrix and research gap | Completed | `docs/literature/matrix.md` |
 | Chapter 2 first draft | Completed 24/11/2026 | Submitted to supervisor as PDF |
-| Supervisor review and revision | Pending | Discussion at meeting on 07/12/2026 |
+| Supervisor review and revision | Completed 18/12/2026 | Revised: Section 2.2 now eight challenges in testing embedded software (including data sovereignty), new Section 2.3 on black box, functional and white box testing including hardware-related faults, Research Gap section with challenge tables, preprints replaced, APA style |
 
 ## Phase 2: Toolchain and Board Bring-Up
 
@@ -57,8 +58,8 @@ Last updated: 07/12/2026 (FYP 1, Week 9)
 | Requirement, board adapter and test case formats (YAML) | Completed | `requirements/`, `boards/`, `tests/generated/` |
 | Agent design: inputs, outputs and prompts | Completed | Chapter 3 draft |
 | Chapter 3 first draft | Completed 24/11/2026 | Submitted to supervisor as PDF |
-| Supervisor review and revision | Pending | Discussion at meeting on 07/12/2026 |
-| Separate Chapter 4 (system design) as required by the FYP handbook | Planned, Week 10 | From the design sections of Chapter 3 |
+| Supervisor review and revision | Completed 18/12/2026 | Chapter 3 rewritten in the UTM template structure (methodology choice, phases, technology, requirement analysis); traffic light case study, seeded faults and accuracy targets of at least 90% |
+| Chapter 4: Requirement Analysis and Design | In progress, Week 10–11 | Architecture, agents, test flow, traffic light firmware design, dashboard design |
 | Raspberry Pi rig wiring diagram and parts list | Planned, Week 10 | Chapter 4; build in FYP 2 |
 
 ## Phase 4: Proof of Concept on the Board
@@ -74,6 +75,21 @@ Last updated: 07/12/2026 (FYP 1, Week 9)
 | Test run on the seeded-fault build | Completed | 2 / 4 passed; both joystick tests failed as expected |
 | Video evidence of both runs | Completed | `docs/evidence/` |
 | Review of the AI-written summary | Completed | Finding F01: summary miscounted and misdiagnosed; counting fixed |
+
+## Phase 4b: Traffic Light Case Study (FYP 1)
+
+Agreed with the supervisor on 18/12/2026: VaultTest is demonstrated on a traffic light controller with a pedestrian crossing, tested with black box functional tests (colour sequence and timing) and white box analysis of the code, including hardware-related faults such as a wrong pin number.
+
+| Task | Status |
+| --- | --- |
+| Set up Keil MDK, ULINK2 driver and Ollama on the new laptop (HP OMEN 15, RTX 5060) | Planned |
+| Traffic light firmware: car and pedestrian signals on LEDs and LCD, USER button, LCD countdown | Planned |
+| Fault builds: wrong button pin, swapped LEDs, short amber, unsafe green, countdown skip, button during crossing | Planned |
+| Requirements REQ-TL-01 to REQ-TL-08 as YAML | Planned |
+| Black box test generation and guided execution with video timing | Planned |
+| White box analysis of code and pin map by the local model | Planned |
+| Localhost dashboard (Streamlit) | Planned |
+| Model comparison: Qwen2.5-Coder 3B and 7B on the laptop, larger model on the UTM HPC | Planned |
 
 ## Phase 5: FYP 1 Report, Poster and Presentation
 
@@ -118,7 +134,7 @@ Report structure follows the FAI FYP Handbook 2026/2027 and the UTM thesis templ
 | 2 | 23/10/2026 | Progress and consent form | Consent form submitted 25/10/2026 |
 | 3 | 04/11/2026 | System diagram, Keil board | Start with MCBSTM32F400 and ULINK2; requirements-based testing; the rig observes and never changes code |
 | 4 | 28/11/2026 | Progress update via WhatsApp; HPC registration | Chapters 2 and 3 drafts sent; HPC access endorsed |
-| 5 | 07/12/2026 | Chapter 2 and 3 review; proof-of-concept results (online) | Restructure Chapter 2 (challenges, sovereignty, research gap, APA); VaultTest introduced from the research gap and Chapter 3; detection and diagnosis targets of at least 90%; pedestrian crossing pilot scenario; FYP 1 scope LED, button, LCD, joystick with dashboard; FYP 2 full Keil board, Infineon dropped |
+| 5 | 07/12/2026 | Chapter 2 and 3 review; proof-of-concept results (online, Webex) | Restructure Chapter 2 (challenges, sovereignty, research gap, APA); VaultTest introduced from the research gap and Chapter 3; detection and diagnosis targets of at least 90%; pedestrian crossing pilot scenario; FYP 1 scope LED, button, LCD, joystick with dashboard; FYP 2 full Keil board, Infineon dropped |
 
 ## Log
 
