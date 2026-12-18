@@ -118,7 +118,7 @@ Report structure follows the FAI FYP Handbook 2026/2027 and the UTM thesis templ
 | 2 | 23/10/2026 | Progress and consent form | Consent form submitted 25/10/2026 |
 | 3 | 04/11/2026 | System diagram, Keil board | Start with MCBSTM32F400 and ULINK2; requirements-based testing; the rig observes and never changes code |
 | 4 | 28/11/2026 | Progress update via WhatsApp; HPC registration | Chapters 2 and 3 drafts sent; HPC access endorsed |
-| 5 | 07/12/2026 | Chapter 2 and 3 review; proof-of-concept results | To be recorded after the meeting |
+| 5 | 07/12/2026 | Chapter 2 and 3 review; proof-of-concept results (online) | Restructure Chapter 2 (challenges, sovereignty, research gap, APA); VaultTest introduced from the research gap and Chapter 3; detection and diagnosis targets of at least 90%; pedestrian crossing pilot scenario; FYP 1 scope LED, button, LCD, joystick with dashboard; FYP 2 full Keil board, Infineon dropped |
 
 ## Log
 
