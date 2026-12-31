@@ -141,6 +141,13 @@ def cmd_run(a):
     pinmap = yaml.safe_load(PINMAP.read_text(encoding="utf-8"))
     tests = _load_tests(a)
     print(f"Run {run_id}: {len(tests)} tests")
+    if not a.video and not a.timeline:
+        vids = sorted(glob.glob(str(ROOT / "runs" / f"F{n}.*")))
+        vids = [v for v in vids if v.lower().endswith((".mp4", ".mov", ".avi", ".mkv"))]
+        if vids:
+            a.video = vids[0]
+        else:
+            sys.exit(f"No video found. Save the recording as runs\\F{n}.mp4 (or .mov).")
     if a.video:
         print("Analysing the video (black box observation) ...")
         tl = video.analyse(Path(a.video), pinmap["led_index"], out)
@@ -148,7 +155,11 @@ def cmd_run(a):
             shutil.copy(a.video, out / Path(a.video).name)
     else:
         tl = json.loads(Path(a.timeline).read_text(encoding="utf-8"))
-    answers = _ask(tests, a.answers)
+    ans_file = Path(a.answers) if a.answers else ROOT / "runs" / f"answers_F{n}.yaml"
+    answers = _ask(tests, ans_file)
+    if not ans_file.exists() and answers:
+        ans_file.parent.mkdir(parents=True, exist_ok=True)
+        ans_file.write_text(yaml.safe_dump(answers, sort_keys=False), encoding="utf-8")
     results = [oracle.run_test(t, tl, answers) for t in tests]
     # white box requirement REQ-TL-08: computed by the pin check, no model
     pins = whitebox.pin_check(whitebox.export_build(n))
