@@ -20,14 +20,14 @@ def check_local(host: str) -> None:
 
 
 def chat_json(model: str, system: str, user: str, host: str = DEFAULT_HOST,
-              temperature: float = 0.0, timeout: int = 600) -> tuple[dict, float]:
+              temperature: float = 0.0, timeout: int = 300, num_predict: int = 1200) -> tuple[dict, float]:
     """Ask the model for a JSON object. Returns (object, seconds)."""
     check_local(host)
     body = {
         "model": model,
         "stream": False,
         "format": "json",
-        "options": {"temperature": temperature, "num_ctx": 8192, "seed": 7},
+        "options": {"temperature": temperature, "num_ctx": 8192, "seed": 7, "num_predict": num_predict},
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
     }
     req = urllib.request.Request(host + "/api/chat", data=json.dumps(body).encode(),

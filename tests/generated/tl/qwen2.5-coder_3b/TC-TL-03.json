@@ -1,0 +1,59 @@
+{
+  "id": "TC-TL-03",
+  "requirement": "REQ-TL-03",
+  "purpose": "Verify that the car amber phase lasts 3.0 s (plus or minus 0.1 s) and then transitions to red.",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 5
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_amber",
+      "state": "on",
+      "timeout_s": 10
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_red",
+      "state": "on",
+      "timeout_s": 10
+    }
+  ],
+  "checks": [
+    {
+      "type": "duration",
+      "signal": "car_amber",
+      "expect_s": 3.0,
+      "tol_s": 0.1
+    },
+    {
+      "type": "order",
+      "signals": [
+        "car_green",
+        "car_amber",
+        "car_red"
+      ]
+    }
+  ],
+  "_meta": {
+    "model": "qwen2.5-coder:3b",
+    "seconds": 23.1,
+    "valid": true,
+    "first_attempt_valid": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "seconds": 23.1,
+        "errors": []
+      }
+    ]
+  }
+}

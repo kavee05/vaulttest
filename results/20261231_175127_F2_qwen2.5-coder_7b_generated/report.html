@@ -1,0 +1,40 @@
+<!doctype html><meta charset='utf-8'><title>VaultTest report</title><style>body{font:14px/1.5 system-ui;margin:2rem auto;max-width:960px;white-space:pre-wrap}</style><body># VaultTest run 20261231_175127_F2_qwen2.5-coder_7b_generated
+
+- Build: **F2** (Car red and car amber pins swapped)
+- Model: qwen2.5-coder:7b (local, Ollama on localhost)
+- Tests: generated
+- Result: **2 of 7 passed**
+
+| Test | Requirement | Verdict | Details |
+| --- | --- | --- | --- |
+| TC-TL-01 | REQ-TL-01 | PASS | state_after_reset: PASS (measured {&#x27;car_green&#x27;: True, &#x27;ped_red&#x27;: True, &#x27;car_red&#x27;: False, &#x27;car_amber&#x27;: False, &#x27;ped_green&#x27;: False, &#x27;request&#x27;: False}) |
+| TC-TL-02 | REQ-TL-02 | FAIL | delay: FAIL (measured 5.002) request on at 11.11 s, car_amber on at 16.11 s |
+| TC-TL-03 | REQ-TL-03 | FAIL | duration: FAIL (measured 13.021) first car_amber phase from 16.11 s to 29.13 s |
+| TC-TL-04 | REQ-TL-04 | FAIL | delay: FAIL (measured 4.002) car_red on at 13.11 s, ped_green on at 17.11 s; never_together: PASS (measured 0.0); never_together: FAIL (measured 11.02) ped_green and car_amber both on for 11.02 s from 17.11 s; ask_tester: PASS (measured yes) |
+| TC-TL-05 | REQ-TL-05 | PASS | duration: PASS (measured 11.02) first ped_green phase from 17.11 s to 28.13 s |
+| TC-TL-06 | REQ-TL-06 | FAIL | delay: PASS (measured 1.018) ped_red on at 28.11 s, car_green on at 29.13 s; state_after_reset: FAIL (measured {&#x27;car_red&#x27;: False, &#x27;ped_green&#x27;: False, &#x27;car_green&#x27;: True, &#x27;ped_red&#x27;: True, &#x27;request&#x27;: False}) expected on but off: [&#x27;car_red&#x27;, &#x27;ped_green&#x27;]; expected off but on: [&#x27;car_green&#x27;, &#x27;ped_red&#x27;] |
+| TC-TL-08 | REQ-TL-08 | FAIL | pin_check: FAIL (measured [{&#x27;signal&#x27;: &#x27;car_red&#x27;, &#x27;status&#x27;: &#x27;MISMATCH&#x27;, &#x27;code&#x27;: &#x27;GPIOH pin 6&#x27;, &#x27;pin_map&#x27;: &#x27;GPIOH pin 3&#x27;, &#x27;file&#x27;: &#x27;pinmap.h&#x27;, &#x27;line&#x27;: 13}, {&#x27;signal&#x27;: &#x27;car_amber&#x27;, &#x27;status&#x27;: &#x27;MISMATCH&#x27;, &#x27;code&#x27;: &#x27;GPIOH pin 3&#x27;, &#x27;pin_map&#x27;: &#x27;GPIOH pin 6&#x27;, &#x27;file&#x27;: &#x27;pinmap.h&#x27;, &#x27;line&#x27;: 14}]) white box |
+
+## Diagnosis (failure triage agent)
+
+- Category: hardware_related
+- Location: pinmap.h line 13
+- Code: `#define PIN_CAR_RED     { GPIOH, GPIO_PIN_6 }`
+- Explanation: The firmware is configured to use GPIOH pin 6 for the car red signal, but the board pin map specifies GPIOH pin 3 for the car red signal.
+- Suggested fix: Update the firmware to use GPIOH pin 3 for the car red signal.
+
+## Scoring against the seeded fault
+
+```
+{
+  &quot;fault&quot;: &quot;F2&quot;,
+  &quot;name&quot;: &quot;Car red and car amber pins swapped&quot;,
+  &quot;detected&quot;: true,
+  &quot;false_alarm&quot;: null,
+  &quot;localised&quot;: true,
+  &quot;category_correct&quot;: true,
+  &quot;diagnosed&quot;: true,
+  &quot;truth_line&quot;: 13
+}
+```
+</body>

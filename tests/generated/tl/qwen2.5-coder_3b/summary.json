@@ -1,0 +1,8 @@
+{
+  "model": "qwen2.5-coder:3b",
+  "tests": 7,
+  "valid": 5,
+  "first_attempt_valid": 4,
+  "seconds_total": 383.0,
+  "date": "2026-12-31T14:31:36"
+}

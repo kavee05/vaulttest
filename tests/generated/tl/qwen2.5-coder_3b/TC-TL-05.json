@@ -1,0 +1,156 @@
+{
+  "id": "TC-TL-05",
+  "requirement": "REQ-TL-05",
+  "purpose": "Verify the pedestrian walk countdown from 10 to 0.",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 2
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "ped_green",
+      "state": "on",
+      "timeout_s": 10
+    },
+    {
+      "action": "observe",
+      "what": "LCD showing '10'"
+    },
+    {
+      "action": "wait_s",
+      "value": 1
+    },
+    {
+      "action": "observe",
+      "what": "LCD showing '9'"
+    },
+    {
+      "action": "wait_s",
+      "value": 1
+    },
+    {
+      "action": "observe",
+      "what": "LCD showing '8'"
+    },
+    {
+      "action": "wait_s",
+      "value": 1
+    },
+    {
+      "action": "observe",
+      "what": "LCD showing '7'"
+    },
+    {
+      "action": "wait_s",
+      "value": 1
+    },
+    {
+      "action": "observe",
+      "what": "LCD showing '6'"
+    },
+    {
+      "action": "wait_s",
+      "value": 1
+    },
+    {
+      "action": "observe",
+      "what": "LCD showing '5'"
+    },
+    {
+      "action": "wait_s",
+      "value": 1
+    },
+    {
+      "action": "observe",
+      "what": "LCD showing '4'"
+    },
+    {
+      "action": "wait_s",
+      "value": 1
+    },
+    {
+      "action": "observe",
+      "what": "LCD showing '3'"
+    },
+    {
+      "action": "wait_s",
+      "value": 1
+    },
+    {
+      "action": "observe",
+      "what": "LCD showing '2'"
+    },
+    {
+      "action": "wait_s",
+      "value": 1
+    },
+    {
+      "action": "observe",
+      "what": "LCD showing '1'"
+    },
+    {
+      "action": "wait_s",
+      "value": 1
+    },
+    {
+      "action": "observe",
+      "what": "LCD showing '0'"
+    },
+    {
+      "action": "wait_s",
+      "value": 1
+    },
+    {
+      "action": "observe",
+      "what": "LCD showing '0' (stays off after 1 second)"
+    }
+  ],
+  "checks": [
+    {
+      "type": "state_after_reset",
+      "on": [
+        "ped_green"
+      ],
+      "off": [
+        "car_red",
+        "car_amber",
+        "car_green",
+        "request"
+      ]
+    },
+    {
+      "type": "duration",
+      "signal": "ped_green",
+      "expect_s": 11,
+      "tol_s": 0.1
+    }
+  ],
+  "_meta": {
+    "model": "qwen2.5-coder:3b",
+    "seconds": 28.3,
+    "valid": true,
+    "first_attempt_valid": false,
+    "attempts": [
+      {
+        "attempt": 1,
+        "seconds": 0.0,
+        "errors": [
+          "model error: Expecting ',' delimiter: line 78 column 37 (char 3544)"
+        ]
+      },
+      {
+        "attempt": 2,
+        "seconds": 28.3,
+        "errors": []
+      }
+    ]
+  }
+}

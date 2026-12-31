@@ -1,0 +1,58 @@
+{
+  "id": "TC-TL-02",
+  "requirement": "REQ-TL-02",
+  "purpose": "Verify that the request lamp lights immediately and the car signal changes from green to amber 2.0 s (plus or minus 0.1 s) after the request lamp lights when the pedestrian button is pressed while the car signal is green.",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 5
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "request",
+      "state": "on",
+      "timeout_s": 10
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_green",
+      "state": "off",
+      "timeout_s": 10
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_amber",
+      "state": "on",
+      "timeout_s": 10
+    }
+  ],
+  "checks": [
+    {
+      "type": "delay",
+      "from_signal": "request",
+      "to_signal": "car_amber",
+      "expect_s": 2.0,
+      "tol_s": 0.1
+    }
+  ],
+  "_meta": {
+    "model": "qwen2.5-coder:7b",
+    "seconds": 5.8,
+    "valid": true,
+    "first_attempt_valid": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "seconds": 5.8,
+        "errors": []
+      }
+    ]
+  }
+}

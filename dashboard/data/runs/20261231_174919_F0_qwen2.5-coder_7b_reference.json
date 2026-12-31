@@ -1,0 +1,388 @@
+{
+  "run_id": "20261231_174919_F0_qwen2.5-coder_7b_reference",
+  "date": "2026-12-31T17:50:00",
+  "build": "F0",
+  "build_name": "Correct build",
+  "model": "qwen2.5-coder:7b",
+  "tests_source": "reference",
+  "offline_note": "All analysis ran on this machine; model served by Ollama on localhost.",
+  "timeline": {
+    "video": "F0.mp4",
+    "frames": 1993,
+    "duration_s": 33.217,
+    "fps": 60.0,
+    "lamp_test_start": 2.218,
+    "lamp_test_end": 5.403,
+    "leds": [
+      {
+        "index": 0,
+        "x": 80.1,
+        "y": 228.4,
+        "on_t": 2.2183333333333333,
+        "off_t": 2.501666666666667,
+        "rx": 80.14999999999998,
+        "ry": 228.36666666666662,
+        "on_level": 189.2,
+        "off_level": 65.2
+      },
+      {
+        "index": 1,
+        "x": 79.9,
+        "y": 242.9,
+        "on_t": 2.6183333333333336,
+        "off_t": 2.901666666666667,
+        "rx": 79.9142857142857,
+        "ry": 242.86190476190473,
+        "on_level": 158.9,
+        "off_level": 68.9
+      },
+      {
+        "index": 2,
+        "x": 79.7,
+        "y": 257.4,
+        "on_t": 3.0183333333333335,
+        "off_t": 3.3016666666666667,
+        "rx": 79.67857142857142,
+        "ry": 257.35714285714283,
+        "on_level": 227.5,
+        "off_level": 79.3
+      },
+      {
+        "index": 3,
+        "x": 79.4,
+        "y": 271.9,
+        "on_t": 3.4183333333333334,
+        "off_t": 3.7033333333333336,
+        "rx": 79.44285714285714,
+        "ry": 271.85238095238094,
+        "on_level": 233.7,
+        "off_level": 80.5
+      },
+      {
+        "index": 4,
+        "x": 79.2,
+        "y": 286.3,
+        "on_t": 3.8200000000000003,
+        "off_t": 4.1033333333333335,
+        "rx": 79.20714285714286,
+        "ry": 286.34761904761905,
+        "on_level": 228.2,
+        "off_level": 81.9
+      },
+      {
+        "index": 5,
+        "x": 79.0,
+        "y": 300.8,
+        "on_t": 4.220000000000001,
+        "off_t": 4.503333333333334,
+        "rx": 78.97142857142858,
+        "ry": 300.84285714285716,
+        "on_level": 234.2,
+        "off_level": 90.4
+      },
+      {
+        "index": 6,
+        "x": 78.7,
+        "y": 315.3,
+        "on_t": 4.62,
+        "off_t": 4.903333333333333,
+        "rx": 78.73571428571428,
+        "ry": 315.33809523809526,
+        "on_level": 229.9,
+        "off_level": 97.7
+      },
+      {
+        "index": 7,
+        "x": 78.5,
+        "y": 329.8,
+        "on_t": 5.020000000000001,
+        "off_t": 5.303333333333334,
+        "rx": 78.5,
+        "ry": 329.83333333333337,
+        "on_level": 222.5,
+        "off_level": 98.8
+      }
+    ],
+    "signals": {
+      "car_red": [
+        [
+          15.425,
+          28.432
+        ]
+      ],
+      "car_amber": [
+        [
+          12.423,
+          15.425
+        ]
+      ],
+      "car_green": [
+        [
+          6.12,
+          12.607
+        ],
+        [
+          28.432,
+          33.217
+        ]
+      ],
+      "ped_red": [
+        [
+          6.12,
+          16.425
+        ],
+        [
+          27.43,
+          33.217
+        ]
+      ],
+      "ped_green": [
+        [
+          16.408,
+          27.43
+        ]
+      ],
+      "request": [
+        [
+          10.422,
+          16.425
+        ]
+      ]
+    }
+  },
+  "answers": {
+    "After the lamp test, does the LCD show WAIT?": "yes",
+    "Did the LCD count down every number from 10 to 0?": "yes",
+    "Is the LCD showing the pedestrian signal as green?": "yes"
+  },
+  "results": [
+    {
+      "test": "TC-TL-01",
+      "requirement": "REQ-TL-01",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": {
+            "type": "state_after_reset",
+            "on": [
+              "car_green",
+              "ped_red"
+            ],
+            "off": [
+              "car_red",
+              "car_amber",
+              "ped_green",
+              "request"
+            ]
+          },
+          "result": "PASS",
+          "measured": {
+            "car_green": true,
+            "ped_red": true,
+            "car_red": false,
+            "car_amber": false,
+            "ped_green": false,
+            "request": false
+          },
+          "note": ""
+        },
+        {
+          "check": {
+            "type": "ask_tester",
+            "question": "After the lamp test, does the LCD show WAIT?",
+            "expect": "yes"
+          },
+          "result": "PASS",
+          "measured": "yes",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-02",
+      "requirement": "REQ-TL-02",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": {
+            "type": "delay",
+            "from_signal": "request",
+            "to_signal": "car_amber",
+            "expect_s": 2.0,
+            "tol_s": 0.1
+          },
+          "result": "PASS",
+          "measured": 2.001,
+          "note": "request on at 10.42 s, car_amber on at 12.42 s"
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-03",
+      "requirement": "REQ-TL-03",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": {
+            "type": "duration",
+            "signal": "car_amber",
+            "expect_s": 3.0,
+            "tol_s": 0.1
+          },
+          "result": "PASS",
+          "measured": 3.002,
+          "note": "first car_amber phase from 12.42 s to 15.43 s"
+        },
+        {
+          "check": {
+            "type": "order",
+            "signals": [
+              "car_green",
+              "car_amber",
+              "car_red"
+            ]
+          },
+          "result": "PASS",
+          "measured": {
+            "car_green": 10.422,
+            "car_amber": 12.423,
+            "car_red": 15.425
+          },
+          "note": ""
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-04",
+      "requirement": "REQ-TL-04",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": {
+            "type": "delay",
+            "from_signal": "car_red",
+            "to_signal": "ped_green",
+            "expect_s": 1.0,
+            "tol_s": 0.1
+          },
+          "result": "PASS",
+          "measured": 0.983,
+          "note": "car_red on at 15.43 s, ped_green on at 16.41 s"
+        },
+        {
+          "check": {
+            "type": "never_together",
+            "signals": [
+              "ped_green",
+              "car_green"
+            ]
+          },
+          "result": "PASS",
+          "measured": 0.0,
+          "note": ""
+        },
+        {
+          "check": {
+            "type": "never_together",
+            "signals": [
+              "ped_green",
+              "car_amber"
+            ]
+          },
+          "result": "PASS",
+          "measured": 0.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-05",
+      "requirement": "REQ-TL-05",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": {
+            "type": "duration",
+            "signal": "ped_green",
+            "expect_s": 11.0,
+            "tol_s": 0.1
+          },
+          "result": "PASS",
+          "measured": 11.022,
+          "note": "first ped_green phase from 16.41 s to 27.43 s"
+        },
+        {
+          "check": {
+            "type": "ask_tester",
+            "question": "Did the LCD count down every number from 10 to 0?",
+            "expect": "yes"
+          },
+          "result": "PASS",
+          "measured": "yes",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-06",
+      "requirement": "REQ-TL-06",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": {
+            "type": "delay",
+            "from_signal": "ped_red",
+            "to_signal": "car_green",
+            "expect_s": 1.0,
+            "tol_s": 0.1
+          },
+          "result": "PASS",
+          "measured": 1.002,
+          "note": "ped_red on at 27.43 s, car_green on at 28.43 s"
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-07",
+      "requirement": "REQ-TL-07",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": {
+            "type": "stays_off_while",
+            "signal": "request",
+            "while_signal": "ped_green"
+          },
+          "result": "PASS",
+          "measured": 0.017,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-08",
+      "requirement": "REQ-TL-08",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": {
+            "type": "pin_check"
+          },
+          "result": "PASS",
+          "measured": [],
+          "note": "white box"
+        }
+      ]
+    }
+  ],
+  "diagnosis": null,
+  "score": {
+    "fault": "F0",
+    "name": "Correct build",
+    "detected": null,
+    "false_alarm": false
+  },
+  "code_context": null,
+  "passed": 8,
+  "total": 8
+}

@@ -1,0 +1,560 @@
+{
+  "run_id": "20261231_175706_F5_qwen2.5-coder_7b_generated",
+  "date": "2026-12-31T17:57:43",
+  "build": "F5",
+  "build_name": "Countdown skips one number",
+  "model": "qwen2.5-coder:7b",
+  "tests_source": "generated",
+  "offline_note": "All analysis ran on this machine; model served by Ollama on localhost.",
+  "timeline": {
+    "video": "F5.mp4",
+    "frames": 849,
+    "duration_s": 28.3,
+    "fps": 30.0,
+    "lamp_test_start": 2.9,
+    "lamp_test_end": 6.067,
+    "leds": [
+      {
+        "index": 0,
+        "x": 565.5,
+        "y": 52.4,
+        "on_t": 2.9000000000000004,
+        "off_t": 3.2,
+        "rx": 565.5083333333332,
+        "ry": 52.41666666666667,
+        "on_level": 246.0,
+        "off_level": 107.5
+      },
+      {
+        "index": 1,
+        "x": 553.9,
+        "y": 52.3,
+        "on_t": 3.3000000000000003,
+        "off_t": 3.6,
+        "rx": 553.8595238095237,
+        "ry": 52.32976190476191,
+        "on_level": 247.4,
+        "off_level": 77.0
+      },
+      {
+        "index": 2,
+        "x": 542.2,
+        "y": 52.2,
+        "on_t": 3.7,
+        "off_t": 4.0,
+        "rx": 542.2107142857143,
+        "ry": 52.24285714285715,
+        "on_level": 246.4,
+        "off_level": 70.6
+      },
+      {
+        "index": 3,
+        "x": 530.6,
+        "y": 52.2,
+        "on_t": 4.1000000000000005,
+        "off_t": 4.4,
+        "rx": 530.5619047619048,
+        "ry": 52.15595238095239,
+        "on_level": 245.8,
+        "off_level": 92.4
+      },
+      {
+        "index": 4,
+        "x": 518.9,
+        "y": 52.1,
+        "on_t": 4.5,
+        "off_t": 4.800000000000001,
+        "rx": 518.9130952380953,
+        "ry": 52.06904761904763,
+        "on_level": 246.5,
+        "off_level": 89.3
+      },
+      {
+        "index": 5,
+        "x": 507.3,
+        "y": 52.0,
+        "on_t": 4.9,
+        "off_t": 5.166666666666667,
+        "rx": 507.26428571428585,
+        "ry": 51.98214285714287,
+        "on_level": 246.8,
+        "off_level": 87.3
+      },
+      {
+        "index": 6,
+        "x": 495.6,
+        "y": 51.9,
+        "on_t": 5.300000000000001,
+        "off_t": 5.566666666666667,
+        "rx": 495.61547619047633,
+        "ry": 51.895238095238106,
+        "on_level": 248.4,
+        "off_level": 91.3
+      },
+      {
+        "index": 7,
+        "x": 484.0,
+        "y": 51.8,
+        "on_t": 5.7,
+        "off_t": 5.966666666666667,
+        "rx": 483.96666666666687,
+        "ry": 51.80833333333335,
+        "on_level": 244.8,
+        "off_level": 82.2
+      }
+    ],
+    "signals": {
+      "car_red": [
+        [
+          14.467,
+          26.467
+        ]
+      ],
+      "car_amber": [
+        [
+          11.467,
+          14.467
+        ]
+      ],
+      "car_green": [
+        [
+          6.8,
+          11.467
+        ],
+        [
+          26.467,
+          28.3
+        ]
+      ],
+      "ped_red": [
+        [
+          6.8,
+          15.467
+        ],
+        [
+          25.467,
+          28.3
+        ]
+      ],
+      "ped_green": [
+        [
+          15.467,
+          25.467
+        ]
+      ],
+      "request": [
+        [
+          9.467,
+          15.467
+        ]
+      ]
+    }
+  },
+  "answers": {
+    "After the lamp test, does the LCD show WAIT?": "yes",
+    "Did the LCD count down every number from 10 to 0?": "no",
+    "Is the LCD showing the pedestrian signal as green?": "yes"
+  },
+  "results": [
+    {
+      "test": "TC-TL-01",
+      "requirement": "REQ-TL-01",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": {
+            "type": "state_after_reset",
+            "on": [
+              "car_green",
+              "ped_red"
+            ],
+            "off": [
+              "car_red",
+              "car_amber",
+              "ped_green",
+              "request"
+            ]
+          },
+          "result": "PASS",
+          "measured": {
+            "car_green": true,
+            "ped_red": true,
+            "car_red": false,
+            "car_amber": false,
+            "ped_green": false,
+            "request": false
+          },
+          "note": ""
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-02",
+      "requirement": "REQ-TL-02",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": {
+            "type": "delay",
+            "from_signal": "request",
+            "to_signal": "car_amber",
+            "expect_s": 2.0,
+            "tol_s": 0.1
+          },
+          "result": "PASS",
+          "measured": 2.0,
+          "note": "request on at 9.47 s, car_amber on at 11.47 s"
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-03",
+      "requirement": "REQ-TL-03",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": {
+            "type": "duration",
+            "signal": "car_amber",
+            "expect_s": 3.0,
+            "tol_s": 0.1
+          },
+          "result": "PASS",
+          "measured": 3.0,
+          "note": "first car_amber phase from 11.47 s to 14.47 s"
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-04",
+      "requirement": "REQ-TL-04",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": {
+            "type": "delay",
+            "from_signal": "car_red",
+            "to_signal": "ped_green",
+            "expect_s": 1.0,
+            "tol_s": 0.1
+          },
+          "result": "PASS",
+          "measured": 1.0,
+          "note": "car_red on at 14.47 s, ped_green on at 15.47 s"
+        },
+        {
+          "check": {
+            "type": "never_together",
+            "signals": [
+              "ped_green",
+              "car_green"
+            ]
+          },
+          "result": "PASS",
+          "measured": 0.0,
+          "note": ""
+        },
+        {
+          "check": {
+            "type": "never_together",
+            "signals": [
+              "ped_green",
+              "car_amber"
+            ]
+          },
+          "result": "PASS",
+          "measured": 0.0,
+          "note": ""
+        },
+        {
+          "check": {
+            "type": "ask_tester",
+            "question": "Is the LCD showing the pedestrian signal as green?",
+            "expect": "yes"
+          },
+          "result": "PASS",
+          "measured": "yes",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-05",
+      "requirement": "REQ-TL-05",
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "check": {
+            "type": "duration",
+            "signal": "ped_green",
+            "expect_s": 11.0,
+            "tol_s": 0.1
+          },
+          "result": "FAIL",
+          "measured": 10.0,
+          "note": "first ped_green phase from 15.47 s to 25.47 s"
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-06",
+      "requirement": "REQ-TL-06",
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "check": {
+            "type": "delay",
+            "from_signal": "ped_red",
+            "to_signal": "car_green",
+            "expect_s": 1.0,
+            "tol_s": 0.1
+          },
+          "result": "PASS",
+          "measured": 1.0,
+          "note": "ped_red on at 25.47 s, car_green on at 26.47 s"
+        },
+        {
+          "check": {
+            "type": "state_after_reset",
+            "on": [
+              "car_red",
+              "ped_green"
+            ],
+            "off": [
+              "car_green",
+              "ped_red",
+              "request"
+            ]
+          },
+          "result": "FAIL",
+          "measured": {
+            "car_red": false,
+            "ped_green": false,
+            "car_green": true,
+            "ped_red": true,
+            "request": false
+          },
+          "note": "expected on but off: ['car_red', 'ped_green']; expected off but on: ['car_green', 'ped_red']"
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-08",
+      "requirement": "REQ-TL-08",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": {
+            "type": "pin_check"
+          },
+          "result": "PASS",
+          "measured": [],
+          "note": "white box"
+        }
+      ]
+    }
+  ],
+  "diagnosis": {
+    "category": "timing",
+    "file": "traffic_light.c",
+    "line": 113,
+    "code": "osDelay(T_REQUEST_MS);",
+    "explanation": "The delay for the pedestrian request to be accepted is set to 2000 milliseconds (2 seconds), but the requirement specifies a delay of 1.0 second (plus or minus 0.1 second). This discrepancy causes the pedestrian signal to turn green too late.",
+    "evidence": [
+      "measured=2.0 request on at 9.47 s, car_amber on at 11.47 s",
+      "measured=10.0 first ped_green phase from 15.47 s to 25.47 s"
+    ],
+    "suggested_fix": "Change the value of T_REQUEST_MS to 1000U to match the requirement.",
+    "_meta": {
+      "model": "qwen2.5-coder:7b",
+      "seconds": 14.9,
+      "failed_tests": [
+        "TC-TL-05",
+        "TC-TL-06"
+      ]
+    },
+    "pin_check": [
+      {
+        "signal": "car_red",
+        "status": "match",
+        "code": "GPIOH pin 3",
+        "pin_map": "GPIOH pin 3",
+        "file": "pinmap.h",
+        "line": 13
+      },
+      {
+        "signal": "car_amber",
+        "status": "match",
+        "code": "GPIOH pin 6",
+        "pin_map": "GPIOH pin 6",
+        "file": "pinmap.h",
+        "line": 14
+      },
+      {
+        "signal": "car_green",
+        "status": "match",
+        "code": "GPIOH pin 7",
+        "pin_map": "GPIOH pin 7",
+        "file": "pinmap.h",
+        "line": 15
+      },
+      {
+        "signal": "ped_red",
+        "status": "match",
+        "code": "GPIOI pin 10",
+        "pin_map": "GPIOI pin 10",
+        "file": "pinmap.h",
+        "line": 16
+      },
+      {
+        "signal": "ped_green",
+        "status": "match",
+        "code": "GPIOG pin 6",
+        "pin_map": "GPIOG pin 6",
+        "file": "pinmap.h",
+        "line": 17
+      },
+      {
+        "signal": "request",
+        "status": "match",
+        "code": "GPIOG pin 7",
+        "pin_map": "GPIOG pin 7",
+        "file": "pinmap.h",
+        "line": 18
+      },
+      {
+        "signal": "ped_button",
+        "status": "match",
+        "code": "GPIOG pin 15",
+        "pin_map": "GPIOG pin 15",
+        "file": "pinmap.h",
+        "line": 21
+      }
+    ]
+  },
+  "score": {
+    "fault": "F5",
+    "name": "Countdown skips one number",
+    "detected": true,
+    "false_alarm": null,
+    "localised": false,
+    "category_correct": false,
+    "diagnosed": false,
+    "truth_line": 129
+  },
+  "code_context": {
+    "file": "traffic_light.c",
+    "rows": [
+      [
+        108,
+        "    state = S0_CAR_GO;"
+      ],
+      [
+        109,
+        "    signals(0U, 0U, 1U, 1U, 0U);"
+      ],
+      [
+        110,
+        "    lcd_text(\"WAIT                \");"
+      ],
+      [
+        111,
+        "    osThreadFlagsClear(FLAG_BUTTON);"
+      ],
+      [
+        112,
+        "    osThreadFlagsWait(FLAG_BUTTON, osFlagsWaitAny, osWaitForever);"
+      ],
+      [
+        113,
+        "    osDelay(T_REQUEST_MS);"
+      ],
+      [
+        114,
+        ""
+      ],
+      [
+        115,
+        "    state = S1_CAR_AMBER;"
+      ],
+      [
+        116,
+        "    signals(0U, 1U, 0U, 1U, 0U);"
+      ],
+      [
+        117,
+        "    osDelay(T_AMBER_MS);"
+      ],
+      [
+        118,
+        ""
+      ],
+      [
+        119,
+        "    state = S2_ALL_RED;"
+      ],
+      [
+        120,
+        "    signals(1U, 0U, 0U, 1U, 0U);"
+      ],
+      [
+        121,
+        "    osDelay(T_ALLRED_MS);"
+      ],
+      [
+        122,
+        ""
+      ],
+      [
+        123,
+        "    state = S3_WALK;"
+      ],
+      [
+        124,
+        "    out(&pin_request, 0U);"
+      ],
+      [
+        125,
+        "    signals(1U, 0U, 0U, 0U, 1U);"
+      ],
+      [
+        126,
+        "    for (n = COUNT_START; n >= 0; n--) {"
+      ],
+      [
+        127,
+        "      lcd_count(n);"
+      ],
+      [
+        128,
+        "      osDelay(T_STEP_MS);"
+      ],
+      [
+        129,
+        "      if (n == 5) { n--; }"
+      ],
+      [
+        130,
+        "    }"
+      ],
+      [
+        131,
+        ""
+      ],
+      [
+        132,
+        "    state = S4_CLEARANCE;"
+      ],
+      [
+        133,
+        "    signals(1U, 0U, 0U, 1U, 0U);"
+      ],
+      [
+        134,
+        "    lcd_text(\"WAIT                \");"
+      ]
+    ]
+  },
+  "passed": 5,
+  "total": 7
+}

@@ -1,0 +1,82 @@
+{
+  "id": "TC-TL-06",
+  "requirement": "REQ-TL-06",
+  "purpose": "Verify that the pedestrian crossing traffic light ends its cycle correctly.",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 2
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "ped_red",
+      "state": "on",
+      "timeout_s": 5
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_green",
+      "state": "on",
+      "timeout_s": 5
+    },
+    {
+      "action": "wait_until",
+      "signal": "request",
+      "state": "off",
+      "timeout_s": 5
+    },
+    {
+      "action": "observe",
+      "what": "LCD display"
+    }
+  ],
+  "checks": [
+    {
+      "type": "state_after_reset",
+      "on": [
+        "car_red",
+        "ped_red",
+        "request"
+      ],
+      "off": [
+        "car_green",
+        "ped_green"
+      ]
+    },
+    {
+      "type": "delay",
+      "from_signal": "ped_red",
+      "to_signal": "car_green",
+      "expect_s": 1.0,
+      "tol_s": 0.1
+    },
+    {
+      "type": "order",
+      "signals": [
+        "ped_red",
+        "car_green",
+        "request"
+      ]
+    }
+  ],
+  "_meta": {
+    "model": "qwen2.5-coder:3b",
+    "seconds": 4.1,
+    "valid": true,
+    "first_attempt_valid": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "seconds": 4.1,
+        "errors": []
+      }
+    ]
+  }
+}

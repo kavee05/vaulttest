@@ -1,0 +1,94 @@
+{
+  "id": "TC-TL-07",
+  "requirement": "REQ-TL-07",
+  "purpose": "Verify that a button press after the request has been accepted is ignored.",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 10
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "request",
+      "state": "off",
+      "timeout_s": 30
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "request",
+      "state": "off",
+      "timeout_s": 30
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_green",
+      "state": "on",
+      "timeout_s": 60
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "request",
+      "state": "off",
+      "timeout_s": 30
+    }
+  ],
+  "checks": [
+    {
+      "type": "state_after_reset",
+      "on": [
+        "car_red",
+        "car_amber",
+        "car_green",
+        "ped_red",
+        "ped_green"
+      ],
+      "off": [
+        "request"
+      ]
+    },
+    {
+      "type": "never_together",
+      "signals": [
+        "request",
+        "ped_button"
+      ]
+    }
+  ],
+  "_meta": {
+    "model": "qwen2.5-coder:7b",
+    "seconds": 6.5,
+    "valid": false,
+    "first_attempt_valid": false,
+    "attempts": [
+      {
+        "attempt": 1,
+        "seconds": 0.0,
+        "errors": [
+          "model error: Expecting ',' delimiter: line 54 column 83 (char 3610)"
+        ]
+      },
+      {
+        "attempt": 2,
+        "seconds": 6.5,
+        "errors": [
+          "never_together: unknown signal 'ped_button'"
+        ]
+      }
+    ]
+  }
+}

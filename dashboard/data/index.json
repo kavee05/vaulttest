@@ -1,0 +1,448 @@
+{
+  "runs": [
+    {
+      "run_id": "20261231_174733_F0_qwen2.5-coder_7b_generated",
+      "date": "2026-12-31T17:48:27",
+      "build": "F0",
+      "build_name": "Correct build",
+      "model": "qwen2.5-coder:7b",
+      "tests_source": "generated",
+      "passed": 6,
+      "total": 7,
+      "score": {
+        "fault": "F0",
+        "name": "Correct build",
+        "detected": null,
+        "false_alarm": true
+      },
+      "diagnosis_category": "firmware_logic",
+      "diagnosis_line": 117
+    },
+    {
+      "run_id": "20261231_174827_F0_qwen2.5-coder_3b_generated",
+      "date": "2026-12-31T17:49:19",
+      "build": "F0",
+      "build_name": "Correct build",
+      "model": "qwen2.5-coder:3b",
+      "tests_source": "generated",
+      "passed": 2,
+      "total": 6,
+      "score": {
+        "fault": "F0",
+        "name": "Correct build",
+        "detected": null,
+        "false_alarm": true
+      },
+      "diagnosis_category": "firmware_logic",
+      "diagnosis_line": 115
+    },
+    {
+      "run_id": "20261231_174919_F0_qwen2.5-coder_7b_reference",
+      "date": "2026-12-31T17:50:00",
+      "build": "F0",
+      "build_name": "Correct build",
+      "model": "qwen2.5-coder:7b",
+      "tests_source": "reference",
+      "passed": 8,
+      "total": 8,
+      "score": {
+        "fault": "F0",
+        "name": "Correct build",
+        "detected": null,
+        "false_alarm": false
+      },
+      "diagnosis_category": null,
+      "diagnosis_line": null
+    },
+    {
+      "run_id": "20261231_175000_F1_qwen2.5-coder_7b_generated",
+      "date": "2026-12-31T17:50:35",
+      "build": "F1",
+      "build_name": "Pedestrian button read from the wrong pin",
+      "model": "qwen2.5-coder:7b",
+      "tests_source": "generated",
+      "passed": 1,
+      "total": 7,
+      "score": {
+        "fault": "F1",
+        "name": "Pedestrian button read from the wrong pin",
+        "detected": true,
+        "false_alarm": null,
+        "localised": true,
+        "category_correct": true,
+        "diagnosed": true,
+        "truth_line": 21
+      },
+      "diagnosis_category": "hardware_related",
+      "diagnosis_line": 21
+    },
+    {
+      "run_id": "20261231_175035_F1_qwen2.5-coder_3b_generated",
+      "date": "2026-12-31T17:51:07",
+      "build": "F1",
+      "build_name": "Pedestrian button read from the wrong pin",
+      "model": "qwen2.5-coder:3b",
+      "tests_source": "generated",
+      "passed": 0,
+      "total": 6,
+      "score": {
+        "fault": "F1",
+        "name": "Pedestrian button read from the wrong pin",
+        "detected": true,
+        "false_alarm": null,
+        "localised": false,
+        "category_correct": false,
+        "diagnosed": false,
+        "truth_line": 21
+      },
+      "diagnosis_category": "firmware_logic",
+      "diagnosis_line": 115
+    },
+    {
+      "run_id": "20261231_175107_F1_qwen2.5-coder_7b_reference",
+      "date": "2026-12-31T17:51:27",
+      "build": "F1",
+      "build_name": "Pedestrian button read from the wrong pin",
+      "model": "qwen2.5-coder:7b",
+      "tests_source": "reference",
+      "passed": 2,
+      "total": 8,
+      "score": {
+        "fault": "F1",
+        "name": "Pedestrian button read from the wrong pin",
+        "detected": true,
+        "false_alarm": null
+      },
+      "diagnosis_category": null,
+      "diagnosis_line": null
+    },
+    {
+      "run_id": "20261231_175127_F2_qwen2.5-coder_7b_generated",
+      "date": "2026-12-31T17:52:24",
+      "build": "F2",
+      "build_name": "Car red and car amber pins swapped",
+      "model": "qwen2.5-coder:7b",
+      "tests_source": "generated",
+      "passed": 2,
+      "total": 7,
+      "score": {
+        "fault": "F2",
+        "name": "Car red and car amber pins swapped",
+        "detected": true,
+        "false_alarm": null,
+        "localised": true,
+        "category_correct": true,
+        "diagnosed": true,
+        "truth_line": 13
+      },
+      "diagnosis_category": "hardware_related",
+      "diagnosis_line": 13
+    },
+    {
+      "run_id": "20261231_175224_F2_qwen2.5-coder_3b_generated",
+      "date": "2026-12-31T17:53:18",
+      "build": "F2",
+      "build_name": "Car red and car amber pins swapped",
+      "model": "qwen2.5-coder:3b",
+      "tests_source": "generated",
+      "passed": 0,
+      "total": 6,
+      "score": {
+        "fault": "F2",
+        "name": "Car red and car amber pins swapped",
+        "detected": true,
+        "false_alarm": null,
+        "localised": true,
+        "category_correct": true,
+        "diagnosed": true,
+        "truth_line": 13
+      },
+      "diagnosis_category": "hardware_related",
+      "diagnosis_line": 13
+    },
+    {
+      "run_id": "20261231_175318_F2_qwen2.5-coder_7b_reference",
+      "date": "2026-12-31T17:54:02",
+      "build": "F2",
+      "build_name": "Car red and car amber pins swapped",
+      "model": "qwen2.5-coder:7b",
+      "tests_source": "reference",
+      "passed": 4,
+      "total": 8,
+      "score": {
+        "fault": "F2",
+        "name": "Car red and car amber pins swapped",
+        "detected": true,
+        "false_alarm": null
+      },
+      "diagnosis_category": null,
+      "diagnosis_line": null
+    },
+    {
+      "run_id": "20261231_175402_F3_qwen2.5-coder_7b_generated",
+      "date": "2026-12-31T17:54:37",
+      "build": "F3",
+      "build_name": "Amber phase 1 s instead of 3 s",
+      "model": "qwen2.5-coder:7b",
+      "tests_source": "generated",
+      "passed": 4,
+      "total": 7,
+      "score": {
+        "fault": "F3",
+        "name": "Amber phase 1 s instead of 3 s",
+        "detected": true,
+        "false_alarm": null,
+        "localised": false,
+        "category_correct": true,
+        "diagnosed": false,
+        "truth_line": 13
+      },
+      "diagnosis_category": "timing",
+      "diagnosis_line": 113
+    },
+    {
+      "run_id": "20261231_175437_F3_qwen2.5-coder_3b_generated",
+      "date": "2026-12-31T17:55:09",
+      "build": "F3",
+      "build_name": "Amber phase 1 s instead of 3 s",
+      "model": "qwen2.5-coder:3b",
+      "tests_source": "generated",
+      "passed": 1,
+      "total": 6,
+      "score": {
+        "fault": "F3",
+        "name": "Amber phase 1 s instead of 3 s",
+        "detected": true,
+        "false_alarm": null,
+        "localised": false,
+        "category_correct": false,
+        "diagnosed": false,
+        "truth_line": 13
+      },
+      "diagnosis_category": "firmware_logic",
+      "diagnosis_line": 115
+    },
+    {
+      "run_id": "20261231_175509_F3_qwen2.5-coder_7b_reference",
+      "date": "2026-12-31T17:55:30",
+      "build": "F3",
+      "build_name": "Amber phase 1 s instead of 3 s",
+      "model": "qwen2.5-coder:7b",
+      "tests_source": "reference",
+      "passed": 6,
+      "total": 8,
+      "score": {
+        "fault": "F3",
+        "name": "Amber phase 1 s instead of 3 s",
+        "detected": true,
+        "false_alarm": null
+      },
+      "diagnosis_category": null,
+      "diagnosis_line": null
+    },
+    {
+      "run_id": "20261231_175531_F4_qwen2.5-coder_7b_generated",
+      "date": "2026-12-31T17:56:08",
+      "build": "F4",
+      "build_name": "Pedestrian green during car amber",
+      "model": "qwen2.5-coder:7b",
+      "tests_source": "generated",
+      "passed": 4,
+      "total": 7,
+      "score": {
+        "fault": "F4",
+        "name": "Pedestrian green during car amber",
+        "detected": true,
+        "false_alarm": null,
+        "localised": true,
+        "category_correct": false,
+        "diagnosed": false,
+        "truth_line": 116
+      },
+      "diagnosis_category": "timing",
+      "diagnosis_line": 117
+    },
+    {
+      "run_id": "20261231_175608_F4_qwen2.5-coder_3b_generated",
+      "date": "2026-12-31T17:56:42",
+      "build": "F4",
+      "build_name": "Pedestrian green during car amber",
+      "model": "qwen2.5-coder:3b",
+      "tests_source": "generated",
+      "passed": 1,
+      "total": 6,
+      "score": {
+        "fault": "F4",
+        "name": "Pedestrian green during car amber",
+        "detected": true,
+        "false_alarm": null,
+        "localised": true,
+        "category_correct": true,
+        "diagnosed": true,
+        "truth_line": 116
+      },
+      "diagnosis_category": "firmware_logic",
+      "diagnosis_line": 115
+    },
+    {
+      "run_id": "20261231_175642_F4_qwen2.5-coder_7b_reference",
+      "date": "2026-12-31T17:57:05",
+      "build": "F4",
+      "build_name": "Pedestrian green during car amber",
+      "model": "qwen2.5-coder:7b",
+      "tests_source": "reference",
+      "passed": 4,
+      "total": 8,
+      "score": {
+        "fault": "F4",
+        "name": "Pedestrian green during car amber",
+        "detected": true,
+        "false_alarm": null
+      },
+      "diagnosis_category": null,
+      "diagnosis_line": null
+    },
+    {
+      "run_id": "20261231_175706_F5_qwen2.5-coder_7b_generated",
+      "date": "2026-12-31T17:57:43",
+      "build": "F5",
+      "build_name": "Countdown skips one number",
+      "model": "qwen2.5-coder:7b",
+      "tests_source": "generated",
+      "passed": 5,
+      "total": 7,
+      "score": {
+        "fault": "F5",
+        "name": "Countdown skips one number",
+        "detected": true,
+        "false_alarm": null,
+        "localised": false,
+        "category_correct": false,
+        "diagnosed": false,
+        "truth_line": 129
+      },
+      "diagnosis_category": "timing",
+      "diagnosis_line": 113
+    },
+    {
+      "run_id": "20261231_175743_F5_qwen2.5-coder_3b_generated",
+      "date": "2026-12-31T17:58:17",
+      "build": "F5",
+      "build_name": "Countdown skips one number",
+      "model": "qwen2.5-coder:3b",
+      "tests_source": "generated",
+      "passed": 2,
+      "total": 6,
+      "score": {
+        "fault": "F5",
+        "name": "Countdown skips one number",
+        "detected": true,
+        "false_alarm": null,
+        "localised": false,
+        "category_correct": true,
+        "diagnosed": false,
+        "truth_line": 129
+      },
+      "diagnosis_category": "firmware_logic",
+      "diagnosis_line": 115
+    },
+    {
+      "run_id": "20261231_175817_F5_qwen2.5-coder_7b_reference",
+      "date": "2026-12-31T17:58:39",
+      "build": "F5",
+      "build_name": "Countdown skips one number",
+      "model": "qwen2.5-coder:7b",
+      "tests_source": "reference",
+      "passed": 7,
+      "total": 8,
+      "score": {
+        "fault": "F5",
+        "name": "Countdown skips one number",
+        "detected": true,
+        "false_alarm": null
+      },
+      "diagnosis_category": null,
+      "diagnosis_line": null
+    },
+    {
+      "run_id": "20261231_175839_F6_qwen2.5-coder_7b_generated",
+      "date": "2026-12-31T17:59:14",
+      "build": "F6",
+      "build_name": "Button accepted during the crossing",
+      "model": "qwen2.5-coder:7b",
+      "tests_source": "generated",
+      "passed": 5,
+      "total": 7,
+      "score": {
+        "fault": "F6",
+        "name": "Button accepted during the crossing",
+        "detected": true,
+        "false_alarm": null,
+        "localised": false,
+        "category_correct": true,
+        "diagnosed": false,
+        "truth_line": 93
+      },
+      "diagnosis_category": "firmware_logic",
+      "diagnosis_line": 116
+    },
+    {
+      "run_id": "20261231_175915_F6_qwen2.5-coder_3b_generated",
+      "date": "2026-12-31T17:59:47",
+      "build": "F6",
+      "build_name": "Button accepted during the crossing",
+      "model": "qwen2.5-coder:3b",
+      "tests_source": "generated",
+      "passed": 2,
+      "total": 6,
+      "score": {
+        "fault": "F6",
+        "name": "Button accepted during the crossing",
+        "detected": true,
+        "false_alarm": null,
+        "localised": false,
+        "category_correct": true,
+        "diagnosed": false,
+        "truth_line": 93
+      },
+      "diagnosis_category": "firmware_logic",
+      "diagnosis_line": 113
+    },
+    {
+      "run_id": "20261231_175947_F6_qwen2.5-coder_7b_reference",
+      "date": "2026-12-31T18:00:08",
+      "build": "F6",
+      "build_name": "Button accepted during the crossing",
+      "model": "qwen2.5-coder:7b",
+      "tests_source": "reference",
+      "passed": 5,
+      "total": 8,
+      "score": {
+        "fault": "F6",
+        "name": "Button accepted during the crossing",
+        "detected": true,
+        "false_alarm": null
+      },
+      "diagnosis_category": null,
+      "diagnosis_line": null
+    }
+  ],
+  "generation": [
+    {
+      "model": "qwen2.5-coder:3b",
+      "tests": 7,
+      "valid": 5,
+      "first_attempt_valid": 4,
+      "seconds_total": 383.0,
+      "date": "2026-12-31T14:31:36"
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "tests": 7,
+      "valid": 6,
+      "first_attempt_valid": 5,
+      "seconds_total": 46.4,
+      "date": "2026-12-31T15:15:50"
+    }
+  ]
+}

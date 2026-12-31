@@ -1,0 +1,54 @@
+{
+  "id": "TC-TL-01",
+  "requirement": "REQ-TL-01",
+  "purpose": "Verify that the traffic light resets to the correct state after a reset and lamp test.",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 10
+    },
+    {
+      "action": "observe",
+      "what": "car_green"
+    },
+    {
+      "action": "observe",
+      "what": "ped_red"
+    },
+    {
+      "action": "observe",
+      "what": "LCD shows 'WAIT'"
+    }
+  ],
+  "checks": [
+    {
+      "type": "state_after_reset",
+      "on": [
+        "car_green",
+        "ped_red"
+      ],
+      "off": [
+        "car_red",
+        "car_amber",
+        "ped_green",
+        "request"
+      ]
+    }
+  ],
+  "_meta": {
+    "model": "qwen2.5-coder:7b",
+    "seconds": 4.6,
+    "valid": true,
+    "first_attempt_valid": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "seconds": 4.6,
+        "errors": []
+      }
+    ]
+  }
+}

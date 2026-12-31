@@ -25,3 +25,4 @@ firmware/traffic_light/Debug/
 firmware/traffic_light/*.uvguix.*
 runs/*.mp4
 runs/*.mov
+results_old/

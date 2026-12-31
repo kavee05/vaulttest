@@ -1,0 +1,69 @@
+{
+  "id": "TC-TL-06",
+  "requirement": "REQ-TL-06",
+  "purpose": "Verify that at the end of the countdown, the pedestrian signal turns red, and 1.0 s (plus or minus 0.1 s) later the car signal turns green again and the request lamp is off.",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 30
+    },
+    {
+      "action": "observe",
+      "what": "ped_red is on"
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_green",
+      "state": "on",
+      "timeout_s": 1.1
+    },
+    {
+      "action": "observe",
+      "what": "request is off"
+    }
+  ],
+  "checks": [
+    {
+      "type": "delay",
+      "from_signal": "ped_red",
+      "to_signal": "car_green",
+      "expect_s": 1.0,
+      "tol_s": 0.1
+    },
+    {
+      "type": "state_after_reset",
+      "on": [
+        "car_red",
+        "ped_green"
+      ],
+      "off": [
+        "car_green",
+        "ped_red",
+        "request"
+      ]
+    }
+  ],
+  "_meta": {
+    "model": "qwen2.5-coder:7b",
+    "seconds": 11.6,
+    "valid": true,
+    "first_attempt_valid": false,
+    "attempts": [
+      {
+        "attempt": 1,
+        "seconds": 6.0,
+        "errors": [
+          "step 'Note: Assuming a 30-second countdown for this test case.' is not an object"
+        ]
+      },
+      {
+        "attempt": 2,
+        "seconds": 5.6,
+        "errors": []
+      }
+    ]
+  }
+}

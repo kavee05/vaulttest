@@ -1,0 +1,124 @@
+{
+  "id": "TC-TL-04",
+  "requirement": "REQ-TL-04",
+  "purpose": "Verify that the pedestrian signal turns green 1.0 s after the car signal turns red and that the pedestrian green never overlaps with the car green or amber.",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 2
+    },
+    {
+      "action": "press",
+      "input": "car_red"
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_red",
+      "state": "off",
+      "timeout_s": 10
+    },
+    {
+      "action": "wait_until",
+      "signal": "ped_green",
+      "state": "on",
+      "timeout_s": 1.2
+    },
+    {
+      "action": "wait_until",
+      "signal": "ped_green",
+      "state": "off",
+      "timeout_s": 1.1
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_green",
+      "state": "off",
+      "timeout_s": 10
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_amber",
+      "state": "off",
+      "timeout_s": 10
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_red",
+      "state": "on",
+      "timeout_s": 10
+    },
+    {
+      "action": "wait_until",
+      "signal": "ped_green",
+      "state": "on",
+      "timeout_s": 1.2
+    },
+    {
+      "action": "wait_until",
+      "signal": "ped_green",
+      "state": "off",
+      "timeout_s": 1.1
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_green",
+      "state": "off",
+      "timeout_s": 10
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_amber",
+      "state": "off",
+      "timeout_s": 10
+    }
+  ],
+  "checks": [
+    {
+      "type": "state_after_reset",
+      "on": [
+        "car_red"
+      ],
+      "off": [
+        "car_green",
+        "car_amber",
+        "ped_green"
+      ]
+    },
+    {
+      "type": "duration",
+      "signal": "ped_green",
+      "expect_s": 1.0,
+      "tol_s": 0.1
+    },
+    {
+      "type": "never_together",
+      "signals": [
+        "car_green",
+        "ped_green"
+      ]
+    },
+    {
+      "type": "never_together",
+      "signals": [
+        "car_amber",
+        "ped_green"
+      ]
+    }
+  ],
+  "_meta": {
+    "model": "qwen2.5-coder:3b",
+    "seconds": 27.4,
+    "valid": true,
+    "first_attempt_valid": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "seconds": 27.4,
+        "errors": []
+      }
+    ]
+  }
+}

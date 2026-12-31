@@ -1,13 +1,13 @@
 # Pin map of the traffic light case study on the Keil MCBSTM32F400.
-# Taken from the board user guide and the Keil board support driver.
+# Taken from the Keil board support driver (LED_MCBSTM32F400.c, Buttons_MCBSTM32F400.c).
 board: Keil MCBSTM32F400 (STM32F407IG)
 signals:
-  car_red:     {part: LED 0, port: GPIOG, pin: 6, direction: output}
-  car_amber:   {part: LED 1, port: GPIOG, pin: 7, direction: output}
-  car_green:   {part: LED 2, port: GPIOG, pin: 8, direction: output}
-  ped_red:     {part: LED 3, port: GPIOH, pin: 2, direction: output}
-  ped_green:   {part: LED 4, port: GPIOH, pin: 3, direction: output}
-  request:     {part: LED 5, port: GPIOH, pin: 6, direction: output}
+  car_red:     {part: LED 0, port: GPIOH, pin: 3, direction: output}
+  car_amber:   {part: LED 1, port: GPIOH, pin: 6, direction: output}
+  car_green:   {part: LED 2, port: GPIOH, pin: 7, direction: output}
+  ped_red:     {part: LED 3, port: GPIOI, pin: 10, direction: output}
+  ped_green:   {part: LED 4, port: GPIOG, pin: 6, direction: output}
+  request:     {part: LED 5, port: GPIOG, pin: 7, direction: output}
   ped_button:  {part: USER button, port: GPIOG, pin: 15, direction: input, active: low}
 # Board LED index (lamp test order) for each signal, used by the video analyser
 led_index: {car_red: 0, car_amber: 1, car_green: 2, ped_red: 3, ped_green: 4, request: 5}

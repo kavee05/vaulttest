@@ -1,0 +1,40 @@
+<!doctype html><meta charset='utf-8'><title>VaultTest report</title><style>body{font:14px/1.5 system-ui;margin:2rem auto;max-width:960px;white-space:pre-wrap}</style><body># VaultTest run 20261231_175839_F6_qwen2.5-coder_7b_generated
+
+- Build: **F6** (Button accepted during the crossing)
+- Model: qwen2.5-coder:7b (local, Ollama on localhost)
+- Tests: generated
+- Result: **5 of 7 passed**
+
+| Test | Requirement | Verdict | Details |
+| --- | --- | --- | --- |
+| TC-TL-01 | REQ-TL-01 | FAIL | state_after_reset: FAIL (measured {&#x27;car_green&#x27;: False, &#x27;ped_red&#x27;: True, &#x27;car_red&#x27;: False, &#x27;car_amber&#x27;: False, &#x27;ped_green&#x27;: False, &#x27;request&#x27;: False}) expected on but off: [&#x27;car_green&#x27;]; expected off but on: [] |
+| TC-TL-02 | REQ-TL-02 | PASS | delay: PASS (measured 2.0) request on at 9.57 s, car_amber on at 11.57 s |
+| TC-TL-03 | REQ-TL-03 | PASS | duration: PASS (measured 3.0) first car_amber phase from 11.57 s to 14.57 s |
+| TC-TL-04 | REQ-TL-04 | PASS | delay: PASS (measured 1.0) car_red on at 14.57 s, ped_green on at 15.57 s; never_together: PASS (measured 0.0); never_together: PASS (measured 0.0); ask_tester: PASS (measured yes) |
+| TC-TL-05 | REQ-TL-05 | PASS | duration: PASS (measured 11.0) first ped_green phase from 15.57 s to 26.57 s |
+| TC-TL-06 | REQ-TL-06 | FAIL | delay: FAIL (measured 11.267) ped_red on at 16.30 s, car_green on at 27.57 s; state_after_reset: FAIL (measured {&#x27;car_red&#x27;: False, &#x27;ped_green&#x27;: False, &#x27;car_green&#x27;: False, &#x27;ped_red&#x27;: True, &#x27;request&#x27;: False}) expected on but off: [&#x27;car_red&#x27;, &#x27;ped_green&#x27;]; expected off but on: [&#x27;ped_red&#x27;] |
+| TC-TL-08 | REQ-TL-08 | PASS | pin_check: PASS (measured []) white box |
+
+## Diagnosis (failure triage agent)
+
+- Category: firmware_logic
+- Location: traffic_light.c line 116
+- Code: `osDelay(T_AMBER_MS);`
+- Explanation: The amber phase duration is set to 3.0 seconds, but the code uses a delay of 3000 milliseconds (3.0 seconds), which matches the requirement.
+- Suggested fix: No fix needed. The delay is correct.
+
+## Scoring against the seeded fault
+
+```
+{
+  &quot;fault&quot;: &quot;F6&quot;,
+  &quot;name&quot;: &quot;Button accepted during the crossing&quot;,
+  &quot;detected&quot;: true,
+  &quot;false_alarm&quot;: null,
+  &quot;localised&quot;: false,
+  &quot;category_correct&quot;: true,
+  &quot;diagnosed&quot;: false,
+  &quot;truth_line&quot;: 93
+}
+```
+</body>

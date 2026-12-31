@@ -9,7 +9,7 @@ Final Year Project (FYP 1: SAIA 3122, FYP 2), Bachelor of Artificial Intelligenc
 | Author | Kaveetiran A/L Sitambaram (A24AI0038) |
 | Supervisor | Assoc. Prof. Dr. Noor Azurati binti Ahmad@Salleh |
 | Session | 2026/2027 |
-| Status | FYP 1: proof of concept completed on the target board |
+| Status | FYP 1: traffic light case study run on the real board (31/12/2026) |
 
 ---
 
@@ -24,11 +24,37 @@ VaultTest automates requirements-based testing of embedded firmware on real hard
 3. decides PASS or FAIL from what is actually observed on the board, and
 4. for failures, produces a diagnosis and a suggested fix for an engineer to review.
 
-No requirement, source code or result leaves the local machine.
+All language models run on the local machine through Ollama, so no requirement or source code is sent to an AI service. Only results that the engineer chooses to publish appear on the dashboard.
 
 The system is demonstrated on a traffic light controller with a pedestrian crossing running on the Keil MCBSTM32F400 board. Black box functional tests check the colour sequence and timing on the real board, and white box analysis of the firmware code and pin map locates faults, including hardware-related faults such as a wrong pin number. The test rig only stimulates and observes the board; it never modifies the firmware under test.
 
 ![System architecture](docs/diagrams/architecture.png)
+
+## Traffic Light Case Study Results (FYP 1)
+
+The correct build (F0) and six seeded-fault builds (F1 to F6) were flashed to the MCBSTM32F400 through the ULINK2 and recorded with a hand-held phone. The LED analyser reads the six signals from each video, the verdicts are computed in code, and the triage agent reads the compiled code and the pin map. Tests came from two local models (Qwen2.5-Coder 7B and 3B) and from a hand-written baseline. Full numbers are in `results/` and on the dashboard (`dashboard/`).
+
+| Build | Seeded fault | 7B generated tests | Baseline tests | 7B diagnosis |
+|---|---|---|---|---|
+| F0 | none | 6 of 7 passed (1 false alarm) | 8 of 8 passed | n/a |
+| F1 | Button read from the wrong pin | detected | detected | right line and category |
+| F2 | Car red and amber pins swapped | detected | detected | right line and category |
+| F3 | Amber 1 s instead of 3 s | detected | detected | line missed |
+| F4 | Walk green during car amber | detected | detected | right line, wrong category |
+| F5 | Countdown skips one number | detected | detected | line missed |
+| F6 | Button accepted during the crossing | detected | detected | line missed |
+
+- Detection: 6 of 6 faults with both the generated and the baseline tests.
+- False alarms on the correct build: 0 with the baseline tests, 1 with the 7B tests and 4 with the 3B tests. Each came from a generated test that was valid in form but wrong in meaning.
+- Localisation by the triage agent: 3 of 6 (7B) and 2 of 6 (3B); right line and right category for 2 of 6 with both models.
+- Test generation: 7B produced 6 of 7 valid tests in 46 s, and 3B produced 5 of 7 in 383 s, on an RTX 5060 laptop GPU.
+- Timing on the correct build: amber 3.00 s, walk 11.02 s, press-to-amber 2.00 s, all within the ±0.1 s limits.
+
+The LED analyser follows a hand-held camera using board features, and reads each LED's profile as recorded in the lamp test at reset. In two of the seven videos it misread one LED for up to about 3 s, when three neighbouring LEDs were lit at the same time. This did not hide either fault.
+
+### Running the case study on Windows
+
+The launchers in `tools/windows/` cover the whole run: `1_setup_python`, `2_pull_models`, `3_generate_tests`, `flash_F0` to `flash_F6` (Keil build and ULINK2 flash), `run_F0` to `run_F6` or `run_all` (analysis of `runs/F<n>.mp4`), and `9_dashboard`.
 
 ## Proof-of-Concept Results (FYP 1)
 
@@ -168,10 +194,10 @@ eval/            Seeded-fault experiments (FYP 2)
 | 0 | Title, proposal, PRD, architecture | Completed |
 | 1 | Literature review (Chapter 2) | Revised after supervisor review, 18/12/2026 |
 | 2 | Toolchain and board bring-up | Completed |
-| 3 | Methodology and system design (Chapters 3 and 4) | Chapter 3 revised to the UTM template; Chapter 4 in progress |
+| 3 | Methodology and system design (Chapters 3 and 4) | Completed in the UTM template |
 | 4 | Proof of concept on the board | Completed: correct build 4/4, seeded-fault build 2/4 |
-| 4b | Traffic light case study with black box and white box AI testing, dashboard | FYP 1, in progress |
-| 5 | FYP 1 report, poster and presentation | Week 11 to 16 |
+| 4b | Traffic light case study with black box and white box AI testing, dashboard | Completed: 21 runs on the real board, 31/12/2026 |
+| 5 | FYP 1 report, poster and presentation | Report sent for supervisor review; poster and presentation for Week 16 |
 | 6 | Raspberry Pi rig and the five agents | FYP 2 |
 | 7 | Seeded-fault experiments and model comparison | FYP 2 |
 | 8 | Final report and demonstration | FYP 2 |

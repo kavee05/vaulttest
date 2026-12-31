@@ -382,21 +382,6 @@
       </TargetOption>
       <Groups>
         <Group>
-          <GroupName>Graphics</GroupName>
-          <Files>
-            <File>
-              <FileName>Button_16bpp.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Button_16bpp.c</FilePath>
-            </File>
-            <File>
-              <FileName>Bulb_16bpp.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Bulb_16bpp.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
           <GroupName>Source Files</GroupName>
           <Files>
             <File>
@@ -408,16 +393,6 @@
               <FileName>main.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\main.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>Documentation</GroupName>
-          <Files>
-            <File>
-              <FileName>Abstract.txt</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Abstract.txt</FilePath>
             </File>
           </Files>
         </Group>
@@ -814,21 +789,6 @@
       </TargetOption>
       <Groups>
         <Group>
-          <GroupName>Graphics</GroupName>
-          <Files>
-            <File>
-              <FileName>Button_16bpp.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Button_16bpp.c</FilePath>
-            </File>
-            <File>
-              <FileName>Bulb_16bpp.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Bulb_16bpp.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
           <GroupName>Source Files</GroupName>
           <Files>
             <File>
@@ -840,16 +800,6 @@
               <FileName>main.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\main.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>Documentation</GroupName>
-          <Files>
-            <File>
-              <FileName>Abstract.txt</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Abstract.txt</FilePath>
             </File>
           </Files>
         </Group>

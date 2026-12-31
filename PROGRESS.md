@@ -120,7 +120,7 @@ Report structure follows the FAI FYP Handbook 2026/2027 and the UTM thesis templ
 | Raspberry Pi 5 rig: GPIO inputs through optocouplers, camera with OCR, serial capture, ADC | Replaces the human tester; same test case files |
 | Five agents: requirements analyser, test generator, executor, test repair, failure triage | LangGraph orchestration with audit log |
 | Retrieval over firmware source and datasheets | ChromaDB, local embeddings; addresses Finding F01 |
-| Streamlit dashboard on localhost | Results, traceability report, approve or reject fixes |
+| Dashboard extended (static page, localhost and Vercel) | Approve or reject fixes, traceability report |
 | Seeded-fault experiments and baseline comparison | Detection rate, diagnosis accuracy, time per test |
 | Model comparison | Qwen2.5-Coder 3B and 7B on the laptop, larger models on the UTM HPC |
 | Second device under test | Infineon PSoC, subject to supervisor approval |
@@ -140,6 +140,10 @@ Report structure follows the FAI FYP Handbook 2026/2027 and the UTM thesis templ
 
 | Date | Activity |
 |---|---|
+| 31/12/2026 | FYP 1 report rebuilt with the real results (Section 4.4.2); Report Review and No Plagiarism forms filled except signature and IC. |
+| 31/12/2026 | 21 analysis runs on the laptop (7 builds x 7B tests, 3B tests, baseline). Baseline: 8/8 on F0, all 6 faults detected. 7B tests: 6/6 detected, 1 false alarm from a wrong generated test. Triage 7B: 3/6 lines found. |
+| 31/12/2026 | F0 to F6 flashed through the ULINK2 and recorded by phone. LED analyser reworked for real video: lamp-test LED finding, feature tracking for a hand-held phone, glow and saturation model, Viterbi smoothing. |
+| 31/12/2026 | Keil MDK 5.43a (Community licence) and packs installed on the new laptop; Ollama with Qwen2.5-Coder 3B and 7B; tests generated (7B 6/7 valid in 46 s, 3B 5/7 in 383 s). Validator fixed to reject non-object steps. |
 | 07/12/2026 | Seeded-fault run: 2 / 4 passed, both joystick tests failed as expected. AI summary miscounted and misdiagnosed (Finding F01); counts now supplied by code. |
 | 07/12/2026 | Correct-build run: 4 / 4 passed. Generated test cases, report and video committed. |
 | 07/12/2026 | Firmware under test written (blinker and joystick threads, seeded-fault option); built with 0 errors and flashed (verify OK). Guided executor and report added. |

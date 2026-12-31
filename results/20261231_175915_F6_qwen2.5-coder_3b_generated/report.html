@@ -1,0 +1,39 @@
+<!doctype html><meta charset='utf-8'><title>VaultTest report</title><style>body{font:14px/1.5 system-ui;margin:2rem auto;max-width:960px;white-space:pre-wrap}</style><body># VaultTest run 20261231_175915_F6_qwen2.5-coder_3b_generated
+
+- Build: **F6** (Button accepted during the crossing)
+- Model: qwen2.5-coder:3b (local, Ollama on localhost)
+- Tests: generated
+- Result: **2 of 6 passed**
+
+| Test | Requirement | Verdict | Details |
+| --- | --- | --- | --- |
+| TC-TL-03 | REQ-TL-03 | PASS | duration: PASS (measured 3.0) first car_amber phase from 11.57 s to 14.57 s; order: PASS (measured {&#x27;car_green&#x27;: 9.567, &#x27;car_amber&#x27;: 11.567, &#x27;car_red&#x27;: 14.567}) |
+| TC-TL-04 | REQ-TL-04 | FAIL | state_after_reset: FAIL (measured {&#x27;car_red&#x27;: False, &#x27;car_green&#x27;: False, &#x27;car_amber&#x27;: False, &#x27;ped_green&#x27;: False}) expected on but off: [&#x27;car_red&#x27;]; expected off but on: []; duration: FAIL (measured 11.0) first ped_green phase from 15.57 s to 26.57 s; never_together: PASS (measured 0.0); never_together: PASS (measured 0.0) |
+| TC-TL-05 | REQ-TL-05 | FAIL | state_after_reset: FAIL (measured {&#x27;ped_green&#x27;: False, &#x27;car_red&#x27;: False, &#x27;car_amber&#x27;: False, &#x27;car_green&#x27;: False, &#x27;request&#x27;: False}) expected on but off: [&#x27;ped_green&#x27;]; expected off but on: []; duration: PASS (measured 11.0) first ped_green phase from 15.57 s to 26.57 s |
+| TC-TL-06 | REQ-TL-06 | FAIL | state_after_reset: FAIL (measured {&#x27;car_red&#x27;: False, &#x27;ped_red&#x27;: True, &#x27;request&#x27;: False, &#x27;car_green&#x27;: False, &#x27;ped_green&#x27;: False}) expected on but off: [&#x27;car_red&#x27;, &#x27;request&#x27;]; expected off but on: []; delay: FAIL (measured 11.267) ped_red on at 16.30 s, car_green on at 27.57 s; order: FAIL (measured {&#x27;ped_red&#x27;: 9.567, &#x27;car_green&#x27;: 27.567, &#x27;request&#x27;: 9.567}) observed order: ped_red, request, car_green |
+| TC-TL-07 | REQ-TL-07 | FAIL | state_after_reset: FAIL (measured {&#x27;car_green&#x27;: False, &#x27;ped_red&#x27;: True, &#x27;car_red&#x27;: False, &#x27;car_amber&#x27;: False, &#x27;ped_green&#x27;: False, &#x27;request&#x27;: False}) expected on but off: [&#x27;car_green&#x27;]; expected off but on: []; order: FAIL (measured {&#x27;car_green&#x27;: 9.567, &#x27;ped_red&#x27;: 16.3, &#x27;car_red&#x27;: 14.567, &#x27;car_amber&#x27;: 11.567, &#x27;ped_green&#x27;: 15.567, &#x27;request&#x27;: 9.567}) observed order: car_green, car_green, request, car_amber, car_red, ped_green, ped_red |
+| TC-TL-08 | REQ-TL-08 | PASS | pin_check: PASS (measured []) white box |
+
+## Diagnosis (failure triage agent)
+
+- Category: firmware_logic
+- Location: traffic_light.c line 113
+- Code: `state = S1_CAR_AMBER;`
+- Explanation: The code sets the state to S1_CAR_AMBER immediately after the car green phase, without waiting for the pedestrian button to be pressed. This causes the car to enter the amber phase before the pedestrian button is pressed, which is not allowed by the requirements.
+- Suggested fix: Add a delay after the car green phase to wait for the pedestrian button to be pressed.
+
+## Scoring against the seeded fault
+
+```
+{
+  &quot;fault&quot;: &quot;F6&quot;,
+  &quot;name&quot;: &quot;Button accepted during the crossing&quot;,
+  &quot;detected&quot;: true,
+  &quot;false_alarm&quot;: null,
+  &quot;localised&quot;: false,
+  &quot;category_correct&quot;: true,
+  &quot;diagnosed&quot;: false,
+  &quot;truth_line&quot;: 93
+}
+```
+</body>

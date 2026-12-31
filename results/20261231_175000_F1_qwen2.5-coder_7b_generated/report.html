@@ -1,0 +1,40 @@
+<!doctype html><meta charset='utf-8'><title>VaultTest report</title><style>body{font:14px/1.5 system-ui;margin:2rem auto;max-width:960px;white-space:pre-wrap}</style><body># VaultTest run 20261231_175000_F1_qwen2.5-coder_7b_generated
+
+- Build: **F1** (Pedestrian button read from the wrong pin)
+- Model: qwen2.5-coder:7b (local, Ollama on localhost)
+- Tests: generated
+- Result: **1 of 7 passed**
+
+| Test | Requirement | Verdict | Details |
+| --- | --- | --- | --- |
+| TC-TL-01 | REQ-TL-01 | PASS | state_after_reset: PASS (measured {&#x27;car_green&#x27;: True, &#x27;ped_red&#x27;: True, &#x27;car_red&#x27;: False, &#x27;car_amber&#x27;: False, &#x27;ped_green&#x27;: False, &#x27;request&#x27;: False}) |
+| TC-TL-02 | REQ-TL-02 | FAIL | delay: FAIL (measured None) the request lamp never lit, so the crossing cycle did not start |
+| TC-TL-03 | REQ-TL-03 | FAIL | duration: FAIL (measured None) the request lamp never lit, so the crossing cycle did not start |
+| TC-TL-04 | REQ-TL-04 | FAIL | delay: FAIL (measured None) the request lamp never lit, so the crossing cycle did not start; never_together: PASS (measured 0.0); never_together: PASS (measured 0.0); ask_tester: FAIL (measured no) |
+| TC-TL-05 | REQ-TL-05 | FAIL | duration: FAIL (measured None) the request lamp never lit, so the crossing cycle did not start |
+| TC-TL-06 | REQ-TL-06 | FAIL | delay: FAIL (measured None) the request lamp never lit, so the crossing cycle did not start; state_after_reset: FAIL (measured {&#x27;car_red&#x27;: False, &#x27;ped_green&#x27;: False, &#x27;car_green&#x27;: True, &#x27;ped_red&#x27;: True, &#x27;request&#x27;: False}) expected on but off: [&#x27;car_red&#x27;, &#x27;ped_green&#x27;]; expected off but on: [&#x27;car_green&#x27;, &#x27;ped_red&#x27;] |
+| TC-TL-08 | REQ-TL-08 | FAIL | pin_check: FAIL (measured [{&#x27;signal&#x27;: &#x27;ped_button&#x27;, &#x27;status&#x27;: &#x27;MISMATCH&#x27;, &#x27;code&#x27;: &#x27;GPIOG pin 14&#x27;, &#x27;pin_map&#x27;: &#x27;GPIOG pin 15&#x27;, &#x27;file&#x27;: &#x27;pinmap.h&#x27;, &#x27;line&#x27;: 21}]) white box |
+
+## Diagnosis (failure triage agent)
+
+- Category: hardware_related
+- Location: pinmap.h line 21
+- Code: `#define PED_BUTTON_PIN  GPIO_PIN_14`
+- Explanation: The firmware expects the pedestrian button to be connected to GPIOG pin 14, but the board pin map specifies GPIOG pin 15.
+- Suggested fix: Change the definition of PED_BUTTON_PIN in pinmap.h to GPIO_PIN_15.
+
+## Scoring against the seeded fault
+
+```
+{
+  &quot;fault&quot;: &quot;F1&quot;,
+  &quot;name&quot;: &quot;Pedestrian button read from the wrong pin&quot;,
+  &quot;detected&quot;: true,
+  &quot;false_alarm&quot;: null,
+  &quot;localised&quot;: true,
+  &quot;category_correct&quot;: true,
+  &quot;diagnosed&quot;: true,
+  &quot;truth_line&quot;: 21
+}
+```
+</body>

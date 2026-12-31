@@ -1,0 +1,87 @@
+{
+  "id": "TC-TL-04",
+  "requirement": "REQ-TL-04",
+  "purpose": "Verify that the pedestrian signal turns green 1.0 s (plus or minus 0.1 s) after the car signal turns red and that the pedestrian green is never on at the same time as the car green or the car amber.",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 10
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_red",
+      "state": "on",
+      "timeout_s": 10
+    },
+    {
+      "action": "wait_until",
+      "signal": "ped_green",
+      "state": "on",
+      "timeout_s": 10
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_green",
+      "state": "off",
+      "timeout_s": 10
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_amber",
+      "state": "off",
+      "timeout_s": 10
+    },
+    {
+      "action": "observe",
+      "what": "the LCD"
+    }
+  ],
+  "checks": [
+    {
+      "type": "delay",
+      "from_signal": "car_red",
+      "to_signal": "ped_green",
+      "expect_s": 1.0,
+      "tol_s": 0.1
+    },
+    {
+      "type": "never_together",
+      "signals": [
+        "ped_green",
+        "car_green"
+      ]
+    },
+    {
+      "type": "never_together",
+      "signals": [
+        "ped_green",
+        "car_amber"
+      ]
+    },
+    {
+      "type": "ask_tester",
+      "question": "Is the LCD showing the pedestrian signal as green?",
+      "expect": "yes"
+    }
+  ],
+  "_meta": {
+    "model": "qwen2.5-coder:7b",
+    "seconds": 7.5,
+    "valid": true,
+    "first_attempt_valid": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "seconds": 7.5,
+        "errors": []
+      }
+    ]
+  }
+}

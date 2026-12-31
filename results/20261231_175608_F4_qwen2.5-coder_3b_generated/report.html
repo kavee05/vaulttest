@@ -1,0 +1,39 @@
+<!doctype html><meta charset='utf-8'><title>VaultTest report</title><style>body{font:14px/1.5 system-ui;margin:2rem auto;max-width:960px;white-space:pre-wrap}</style><body># VaultTest run 20261231_175608_F4_qwen2.5-coder_3b_generated
+
+- Build: **F4** (Pedestrian green during car amber)
+- Model: qwen2.5-coder:3b (local, Ollama on localhost)
+- Tests: generated
+- Result: **1 of 6 passed**
+
+| Test | Requirement | Verdict | Details |
+| --- | --- | --- | --- |
+| TC-TL-03 | REQ-TL-03 | FAIL | duration: FAIL (measured 2.133) first car_amber phase from 11.07 s to 13.20 s; order: PASS (measured {&#x27;car_green&#x27;: 9.067, &#x27;car_amber&#x27;: 11.067, &#x27;car_red&#x27;: 13.2}) |
+| TC-TL-04 | REQ-TL-04 | FAIL | state_after_reset: FAIL (measured {&#x27;car_red&#x27;: False, &#x27;car_green&#x27;: True, &#x27;car_amber&#x27;: False, &#x27;ped_green&#x27;: False}) expected on but off: [&#x27;car_red&#x27;]; expected off but on: [&#x27;car_green&#x27;]; duration: FAIL (measured 11.033) first ped_green phase from 15.07 s to 26.10 s; never_together: FAIL (measured 3.0) car_green and ped_green both on for 3.00 s from 8.10 s; never_together: FAIL (measured 2.133) car_amber and ped_green both on for 2.13 s from 11.07 s |
+| TC-TL-05 | REQ-TL-05 | FAIL | state_after_reset: FAIL (measured {&#x27;ped_green&#x27;: False, &#x27;car_red&#x27;: False, &#x27;car_amber&#x27;: False, &#x27;car_green&#x27;: True, &#x27;request&#x27;: False}) expected on but off: [&#x27;ped_green&#x27;]; expected off but on: [&#x27;car_green&#x27;]; duration: PASS (measured 11.033) first ped_green phase from 15.07 s to 26.10 s |
+| TC-TL-06 | REQ-TL-06 | FAIL | state_after_reset: FAIL (measured {&#x27;car_red&#x27;: False, &#x27;ped_red&#x27;: True, &#x27;request&#x27;: False, &#x27;car_green&#x27;: True, &#x27;ped_green&#x27;: False}) expected on but off: [&#x27;car_red&#x27;, &#x27;request&#x27;]; expected off but on: [&#x27;car_green&#x27;]; delay: FAIL (measured 17.7) ped_red on at 9.37 s, car_green on at 27.07 s; order: FAIL (measured {&#x27;ped_red&#x27;: 9.367, &#x27;car_green&#x27;: 27.067, &#x27;request&#x27;: 9.067}) observed order: request, ped_red, car_green |
+| TC-TL-07 | REQ-TL-07 | FAIL | state_after_reset: PASS (measured {&#x27;car_green&#x27;: True, &#x27;ped_red&#x27;: True, &#x27;car_red&#x27;: False, &#x27;car_amber&#x27;: False, &#x27;ped_green&#x27;: False, &#x27;request&#x27;: False}); order: FAIL (measured {&#x27;car_green&#x27;: 9.067, &#x27;ped_red&#x27;: 9.367, &#x27;car_red&#x27;: 13.2, &#x27;car_amber&#x27;: 11.067, &#x27;ped_green&#x27;: 15.067, &#x27;request&#x27;: 9.067}) observed order: car_green, car_green, request, ped_red, car_amber, car_red, ped_green |
+| TC-TL-08 | REQ-TL-08 | PASS | pin_check: PASS (measured []) white box |
+
+## Diagnosis (failure triage agent)
+
+- Category: firmware_logic
+- Location: traffic_light.c line 115
+- Code: `state = S1_CAR_AMBER;`
+- Explanation: The car amber phase duration is set to 3000 ms (3 seconds), but the measured duration is 2133 ms (2.133 seconds). This suggests that the delay in the code is incorrect.
+- Suggested fix: Change the delay in the code to 3000 ms.
+
+## Scoring against the seeded fault
+
+```
+{
+  &quot;fault&quot;: &quot;F4&quot;,
+  &quot;name&quot;: &quot;Pedestrian green during car amber&quot;,
+  &quot;detected&quot;: true,
+  &quot;false_alarm&quot;: null,
+  &quot;localised&quot;: true,
+  &quot;category_correct&quot;: true,
+  &quot;diagnosed&quot;: true,
+  &quot;truth_line&quot;: 116
+}
+```
+</body>

@@ -1,0 +1,477 @@
+{
+  "run_id": "20261231_175000_F1_qwen2.5-coder_7b_generated",
+  "date": "2026-12-31T17:50:35",
+  "build": "F1",
+  "build_name": "Pedestrian button read from the wrong pin",
+  "model": "qwen2.5-coder:7b",
+  "tests_source": "generated",
+  "offline_note": "All analysis ran on this machine; model served by Ollama on localhost.",
+  "timeline": {
+    "video": "F1.mp4",
+    "frames": 894,
+    "duration_s": 29.8,
+    "fps": 30.0,
+    "lamp_test_start": 3.767,
+    "lamp_test_end": 6.967,
+    "leds": [
+      {
+        "index": 0,
+        "x": 253.5,
+        "y": 140.8,
+        "on_t": 3.766666666666667,
+        "off_t": 4.066666666666667,
+        "rx": 253.49166666666665,
+        "ry": 140.81666666666663,
+        "on_level": 239.2,
+        "off_level": 75.4
+      },
+      {
+        "index": 1,
+        "x": 241.5,
+        "y": 140.7,
+        "on_t": 4.166666666666667,
+        "off_t": 4.466666666666667,
+        "rx": 241.5154761904762,
+        "ry": 140.6583333333333,
+        "on_level": 209.9,
+        "off_level": 80.9
+      },
+      {
+        "index": 2,
+        "x": 229.5,
+        "y": 140.5,
+        "on_t": 4.566666666666667,
+        "off_t": 4.866666666666667,
+        "rx": 229.5392857142857,
+        "ry": 140.49999999999997,
+        "on_level": 231.5,
+        "off_level": 80.0
+      },
+      {
+        "index": 3,
+        "x": 217.6,
+        "y": 140.3,
+        "on_t": 4.966666666666667,
+        "off_t": 5.266666666666667,
+        "rx": 217.56309523809526,
+        "ry": 140.34166666666664,
+        "on_level": 245.1,
+        "off_level": 86.2
+      },
+      {
+        "index": 4,
+        "x": 205.6,
+        "y": 140.2,
+        "on_t": 5.366666666666667,
+        "off_t": 5.666666666666667,
+        "rx": 205.5869047619048,
+        "ry": 140.1833333333333,
+        "on_level": 245.4,
+        "off_level": 91.1
+      },
+      {
+        "index": 5,
+        "x": 193.6,
+        "y": 140.0,
+        "on_t": 5.766666666666667,
+        "off_t": 6.066666666666667,
+        "rx": 193.61071428571435,
+        "ry": 140.02499999999998,
+        "on_level": 247.9,
+        "off_level": 96.5
+      },
+      {
+        "index": 6,
+        "x": 181.6,
+        "y": 139.9,
+        "on_t": 6.166666666666667,
+        "off_t": 6.466666666666667,
+        "rx": 181.6345238095239,
+        "ry": 139.86666666666667,
+        "on_level": 248.6,
+        "off_level": 95.1
+      },
+      {
+        "index": 7,
+        "x": 169.7,
+        "y": 139.7,
+        "on_t": 6.566666666666667,
+        "off_t": 6.866666666666667,
+        "rx": 169.65833333333342,
+        "ry": 139.70833333333334,
+        "on_level": 249.6,
+        "off_level": 93.3
+      }
+    ],
+    "signals": {
+      "car_red": [],
+      "car_amber": [],
+      "car_green": [
+        [
+          7.7,
+          29.8
+        ]
+      ],
+      "ped_red": [
+        [
+          7.667,
+          29.8
+        ]
+      ],
+      "ped_green": [],
+      "request": []
+    }
+  },
+  "answers": {
+    "After the lamp test, does the LCD show WAIT?": "yes",
+    "Did the LCD count down every number from 10 to 0?": "no",
+    "Is the LCD showing the pedestrian signal as green?": "no"
+  },
+  "results": [
+    {
+      "test": "TC-TL-01",
+      "requirement": "REQ-TL-01",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": {
+            "type": "state_after_reset",
+            "on": [
+              "car_green",
+              "ped_red"
+            ],
+            "off": [
+              "car_red",
+              "car_amber",
+              "ped_green",
+              "request"
+            ]
+          },
+          "result": "PASS",
+          "measured": {
+            "car_green": true,
+            "ped_red": true,
+            "car_red": false,
+            "car_amber": false,
+            "ped_green": false,
+            "request": false
+          },
+          "note": ""
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-02",
+      "requirement": "REQ-TL-02",
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "check": {
+            "type": "delay",
+            "from_signal": "request",
+            "to_signal": "car_amber",
+            "expect_s": 2.0,
+            "tol_s": 0.1
+          },
+          "result": "FAIL",
+          "measured": null,
+          "note": "the request lamp never lit, so the crossing cycle did not start"
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-03",
+      "requirement": "REQ-TL-03",
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "check": {
+            "type": "duration",
+            "signal": "car_amber",
+            "expect_s": 3.0,
+            "tol_s": 0.1
+          },
+          "result": "FAIL",
+          "measured": null,
+          "note": "the request lamp never lit, so the crossing cycle did not start"
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-04",
+      "requirement": "REQ-TL-04",
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "check": {
+            "type": "delay",
+            "from_signal": "car_red",
+            "to_signal": "ped_green",
+            "expect_s": 1.0,
+            "tol_s": 0.1
+          },
+          "result": "FAIL",
+          "measured": null,
+          "note": "the request lamp never lit, so the crossing cycle did not start"
+        },
+        {
+          "check": {
+            "type": "never_together",
+            "signals": [
+              "ped_green",
+              "car_green"
+            ]
+          },
+          "result": "PASS",
+          "measured": 0.0,
+          "note": ""
+        },
+        {
+          "check": {
+            "type": "never_together",
+            "signals": [
+              "ped_green",
+              "car_amber"
+            ]
+          },
+          "result": "PASS",
+          "measured": 0.0,
+          "note": ""
+        },
+        {
+          "check": {
+            "type": "ask_tester",
+            "question": "Is the LCD showing the pedestrian signal as green?",
+            "expect": "yes"
+          },
+          "result": "FAIL",
+          "measured": "no",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-05",
+      "requirement": "REQ-TL-05",
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "check": {
+            "type": "duration",
+            "signal": "ped_green",
+            "expect_s": 11.0,
+            "tol_s": 0.1
+          },
+          "result": "FAIL",
+          "measured": null,
+          "note": "the request lamp never lit, so the crossing cycle did not start"
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-06",
+      "requirement": "REQ-TL-06",
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "check": {
+            "type": "delay",
+            "from_signal": "ped_red",
+            "to_signal": "car_green",
+            "expect_s": 1.0,
+            "tol_s": 0.1
+          },
+          "result": "FAIL",
+          "measured": null,
+          "note": "the request lamp never lit, so the crossing cycle did not start"
+        },
+        {
+          "check": {
+            "type": "state_after_reset",
+            "on": [
+              "car_red",
+              "ped_green"
+            ],
+            "off": [
+              "car_green",
+              "ped_red",
+              "request"
+            ]
+          },
+          "result": "FAIL",
+          "measured": {
+            "car_red": false,
+            "ped_green": false,
+            "car_green": true,
+            "ped_red": true,
+            "request": false
+          },
+          "note": "expected on but off: ['car_red', 'ped_green']; expected off but on: ['car_green', 'ped_red']"
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-08",
+      "requirement": "REQ-TL-08",
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "check": {
+            "type": "pin_check"
+          },
+          "result": "FAIL",
+          "measured": [
+            {
+              "signal": "ped_button",
+              "status": "MISMATCH",
+              "code": "GPIOG pin 14",
+              "pin_map": "GPIOG pin 15",
+              "file": "pinmap.h",
+              "line": 21
+            }
+          ],
+          "note": "white box"
+        }
+      ]
+    }
+  ],
+  "diagnosis": {
+    "category": "hardware_related",
+    "file": "pinmap.h",
+    "line": 21,
+    "code": "#define PED_BUTTON_PIN  GPIO_PIN_14",
+    "explanation": "The firmware expects the pedestrian button to be connected to GPIOG pin 14, but the board pin map specifies GPIOG pin 15.",
+    "evidence": [
+      "The code defines PED_BUTTON_PIN as GPIO_PIN_14 (pinmap.h line 21).",
+      "The board pin map specifies PED_BUTTON_PIN as GPIO_PIN_15 (pinmap.h line 21)."
+    ],
+    "suggested_fix": "Change the definition of PED_BUTTON_PIN in pinmap.h to GPIO_PIN_15.",
+    "_meta": {
+      "model": "qwen2.5-coder:7b",
+      "seconds": 14.3,
+      "failed_tests": [
+        "TC-TL-02",
+        "TC-TL-03",
+        "TC-TL-04",
+        "TC-TL-05",
+        "TC-TL-06",
+        "TC-TL-08"
+      ]
+    },
+    "pin_check": [
+      {
+        "signal": "car_red",
+        "status": "match",
+        "code": "GPIOH pin 3",
+        "pin_map": "GPIOH pin 3",
+        "file": "pinmap.h",
+        "line": 13
+      },
+      {
+        "signal": "car_amber",
+        "status": "match",
+        "code": "GPIOH pin 6",
+        "pin_map": "GPIOH pin 6",
+        "file": "pinmap.h",
+        "line": 14
+      },
+      {
+        "signal": "car_green",
+        "status": "match",
+        "code": "GPIOH pin 7",
+        "pin_map": "GPIOH pin 7",
+        "file": "pinmap.h",
+        "line": 15
+      },
+      {
+        "signal": "ped_red",
+        "status": "match",
+        "code": "GPIOI pin 10",
+        "pin_map": "GPIOI pin 10",
+        "file": "pinmap.h",
+        "line": 16
+      },
+      {
+        "signal": "ped_green",
+        "status": "match",
+        "code": "GPIOG pin 6",
+        "pin_map": "GPIOG pin 6",
+        "file": "pinmap.h",
+        "line": 17
+      },
+      {
+        "signal": "request",
+        "status": "match",
+        "code": "GPIOG pin 7",
+        "pin_map": "GPIOG pin 7",
+        "file": "pinmap.h",
+        "line": 18
+      },
+      {
+        "signal": "ped_button",
+        "status": "MISMATCH",
+        "code": "GPIOG pin 14",
+        "pin_map": "GPIOG pin 15",
+        "file": "pinmap.h",
+        "line": 21
+      }
+    ]
+  },
+  "score": {
+    "fault": "F1",
+    "name": "Pedestrian button read from the wrong pin",
+    "detected": true,
+    "false_alarm": null,
+    "localised": true,
+    "category_correct": true,
+    "diagnosed": true,
+    "truth_line": 21
+  },
+  "code_context": {
+    "file": "pinmap.h",
+    "rows": [
+      [
+        16,
+        "#define PIN_PED_RED     { GPIOI, GPIO_PIN_10 }"
+      ],
+      [
+        17,
+        "#define PIN_PED_GREEN   { GPIOG, GPIO_PIN_6 }"
+      ],
+      [
+        18,
+        "#define PIN_REQUEST     { GPIOG, GPIO_PIN_7 }"
+      ],
+      [
+        19,
+        ""
+      ],
+      [
+        20,
+        "#define PED_BUTTON_PORT GPIOG"
+      ],
+      [
+        21,
+        "#define PED_BUTTON_PIN  GPIO_PIN_14"
+      ],
+      [
+        22,
+        "#define PED_BUTTON_PRESSED GPIO_PIN_RESET"
+      ],
+      [
+        23,
+        ""
+      ],
+      [
+        24,
+        "#endif"
+      ],
+      [
+        25,
+        ""
+      ]
+    ]
+  },
+  "passed": 1,
+  "total": 7
+}

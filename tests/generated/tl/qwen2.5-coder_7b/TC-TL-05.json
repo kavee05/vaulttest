@@ -1,0 +1,49 @@
+{
+  "id": "TC-TL-05",
+  "requirement": "REQ-TL-05",
+  "purpose": "Verify that the pedestrian signal green lasts 11.0 seconds with a tolerance of 0.1 seconds while counting down from 10 to 0 on the LCD.",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 15
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "ped_green",
+      "state": "on",
+      "timeout_s": 15
+    },
+    {
+      "action": "observe",
+      "what": "LCD countdown from 10 to 0"
+    }
+  ],
+  "checks": [
+    {
+      "type": "duration",
+      "signal": "ped_green",
+      "expect_s": 11.0,
+      "tol_s": 0.1
+    }
+  ],
+  "_meta": {
+    "model": "qwen2.5-coder:7b",
+    "seconds": 5.0,
+    "valid": true,
+    "first_attempt_valid": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "seconds": 5.0,
+        "errors": []
+      }
+    ]
+  }
+}

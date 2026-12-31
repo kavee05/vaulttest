@@ -1,0 +1,525 @@
+{
+  "run_id": "20261231_175437_F3_qwen2.5-coder_3b_generated",
+  "date": "2026-12-31T17:55:09",
+  "build": "F3",
+  "build_name": "Amber phase 1 s instead of 3 s",
+  "model": "qwen2.5-coder:3b",
+  "tests_source": "generated",
+  "offline_note": "All analysis ran on this machine; model served by Ollama on localhost.",
+  "timeline": {
+    "video": "F3.mp4",
+    "frames": 831,
+    "duration_s": 27.7,
+    "fps": 30.0,
+    "lamp_test_start": 2.933,
+    "lamp_test_end": 6.133,
+    "leds": [
+      {
+        "index": 0,
+        "x": 63.8,
+        "y": 199.3,
+        "on_t": 2.9333333333333336,
+        "off_t": 3.2333333333333334,
+        "rx": 63.7833333333333,
+        "ry": 199.31666666666672,
+        "on_level": 227.2,
+        "off_level": 65.9
+      },
+      {
+        "index": 1,
+        "x": 63.8,
+        "y": 210.9,
+        "on_t": 3.3333333333333335,
+        "off_t": 3.6333333333333337,
+        "rx": 63.83452380952379,
+        "ry": 210.85476190476197,
+        "on_level": 232.1,
+        "off_level": 71.6
+      },
+      {
+        "index": 2,
+        "x": 63.9,
+        "y": 222.4,
+        "on_t": 3.7333333333333334,
+        "off_t": 4.033333333333333,
+        "rx": 63.885714285714265,
+        "ry": 222.39285714285722,
+        "on_level": 229.6,
+        "off_level": 62.4
+      },
+      {
+        "index": 3,
+        "x": 63.9,
+        "y": 233.9,
+        "on_t": 4.133333333333334,
+        "off_t": 4.466666666666667,
+        "rx": 63.93690476190475,
+        "ry": 233.93095238095248,
+        "on_level": 232.7,
+        "off_level": 75.4
+      },
+      {
+        "index": 4,
+        "x": 64.0,
+        "y": 245.5,
+        "on_t": 4.533333333333333,
+        "off_t": 4.866666666666667,
+        "rx": 63.988095238095234,
+        "ry": 245.4690476190477,
+        "on_level": 231.3,
+        "off_level": 83.1
+      },
+      {
+        "index": 5,
+        "x": 64.0,
+        "y": 257.0,
+        "on_t": 4.933333333333334,
+        "off_t": 5.300000000000001,
+        "rx": 64.03928571428571,
+        "ry": 257.007142857143,
+        "on_level": 239.3,
+        "off_level": 91.2
+      },
+      {
+        "index": 6,
+        "x": 64.1,
+        "y": 268.5,
+        "on_t": 5.333333333333334,
+        "off_t": 5.7,
+        "rx": 64.0904761904762,
+        "ry": 268.54523809523823,
+        "on_level": 233.6,
+        "off_level": 89.9
+      },
+      {
+        "index": 7,
+        "x": 64.1,
+        "y": 280.1,
+        "on_t": 5.733333333333333,
+        "off_t": 6.033333333333334,
+        "rx": 64.14166666666668,
+        "ry": 280.0833333333334,
+        "on_level": 224.3,
+        "off_level": 80.0
+      }
+    ],
+    "signals": {
+      "car_red": [
+        [
+          12.867,
+          25.867
+        ]
+      ],
+      "car_amber": [
+        [
+          11.967,
+          12.867
+        ]
+      ],
+      "car_green": [
+        [
+          6.833,
+          11.967
+        ],
+        [
+          25.833,
+          27.7
+        ]
+      ],
+      "ped_red": [
+        [
+          6.833,
+          13.867
+        ],
+        [
+          24.867,
+          27.7
+        ]
+      ],
+      "ped_green": [
+        [
+          13.867,
+          24.867
+        ]
+      ],
+      "request": [
+        [
+          9.833,
+          13.867
+        ]
+      ]
+    }
+  },
+  "answers": {
+    "After the lamp test, does the LCD show WAIT?": "yes",
+    "Did the LCD count down every number from 10 to 0?": "yes",
+    "Is the LCD showing the pedestrian signal as green?": "yes"
+  },
+  "results": [
+    {
+      "test": "TC-TL-03",
+      "requirement": "REQ-TL-03",
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "check": {
+            "type": "duration",
+            "signal": "car_amber",
+            "expect_s": 3.0,
+            "tol_s": 0.1
+          },
+          "result": "FAIL",
+          "measured": 0.9,
+          "note": "first car_amber phase from 11.97 s to 12.87 s"
+        },
+        {
+          "check": {
+            "type": "order",
+            "signals": [
+              "car_green",
+              "car_amber",
+              "car_red"
+            ]
+          },
+          "result": "PASS",
+          "measured": {
+            "car_green": 9.833,
+            "car_amber": 11.967,
+            "car_red": 12.867
+          },
+          "note": ""
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-04",
+      "requirement": "REQ-TL-04",
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "check": {
+            "type": "state_after_reset",
+            "on": [
+              "car_red"
+            ],
+            "off": [
+              "car_green",
+              "car_amber",
+              "ped_green"
+            ]
+          },
+          "result": "FAIL",
+          "measured": {
+            "car_red": false,
+            "car_green": true,
+            "car_amber": false,
+            "ped_green": false
+          },
+          "note": "expected on but off: ['car_red']; expected off but on: ['car_green']"
+        },
+        {
+          "check": {
+            "type": "duration",
+            "signal": "ped_green",
+            "expect_s": 1.0,
+            "tol_s": 0.1
+          },
+          "result": "FAIL",
+          "measured": 11.0,
+          "note": "first ped_green phase from 13.87 s to 24.87 s"
+        },
+        {
+          "check": {
+            "type": "never_together",
+            "signals": [
+              "car_green",
+              "ped_green"
+            ]
+          },
+          "result": "PASS",
+          "measured": 0.0,
+          "note": ""
+        },
+        {
+          "check": {
+            "type": "never_together",
+            "signals": [
+              "car_amber",
+              "ped_green"
+            ]
+          },
+          "result": "PASS",
+          "measured": 0.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-05",
+      "requirement": "REQ-TL-05",
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "check": {
+            "type": "state_after_reset",
+            "on": [
+              "ped_green"
+            ],
+            "off": [
+              "car_red",
+              "car_amber",
+              "car_green",
+              "request"
+            ]
+          },
+          "result": "FAIL",
+          "measured": {
+            "ped_green": false,
+            "car_red": false,
+            "car_amber": false,
+            "car_green": true,
+            "request": false
+          },
+          "note": "expected on but off: ['ped_green']; expected off but on: ['car_green']"
+        },
+        {
+          "check": {
+            "type": "duration",
+            "signal": "ped_green",
+            "expect_s": 11,
+            "tol_s": 0.1
+          },
+          "result": "PASS",
+          "measured": 11.0,
+          "note": "first ped_green phase from 13.87 s to 24.87 s"
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-06",
+      "requirement": "REQ-TL-06",
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "check": {
+            "type": "state_after_reset",
+            "on": [
+              "car_red",
+              "ped_red",
+              "request"
+            ],
+            "off": [
+              "car_green",
+              "ped_green"
+            ]
+          },
+          "result": "FAIL",
+          "measured": {
+            "car_red": false,
+            "ped_red": true,
+            "request": false,
+            "car_green": true,
+            "ped_green": false
+          },
+          "note": "expected on but off: ['car_red', 'request']; expected off but on: ['car_green']"
+        },
+        {
+          "check": {
+            "type": "delay",
+            "from_signal": "ped_red",
+            "to_signal": "car_green",
+            "expect_s": 1.0,
+            "tol_s": 0.1
+          },
+          "result": "PASS",
+          "measured": 0.966,
+          "note": "ped_red on at 24.87 s, car_green on at 25.83 s"
+        },
+        {
+          "check": {
+            "type": "order",
+            "signals": [
+              "ped_red",
+              "car_green",
+              "request"
+            ]
+          },
+          "result": "FAIL",
+          "measured": {
+            "ped_red": 9.833,
+            "car_green": 25.833,
+            "request": 9.833
+          },
+          "note": "observed order: ped_red, request, car_green"
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-07",
+      "requirement": "REQ-TL-07",
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "check": {
+            "type": "state_after_reset",
+            "on": [
+              "car_green",
+              "ped_red"
+            ],
+            "off": [
+              "car_red",
+              "car_amber",
+              "ped_green",
+              "request"
+            ]
+          },
+          "result": "PASS",
+          "measured": {
+            "car_green": true,
+            "ped_red": true,
+            "car_red": false,
+            "car_amber": false,
+            "ped_green": false,
+            "request": false
+          },
+          "note": ""
+        },
+        {
+          "check": {
+            "type": "order",
+            "signals": [
+              "car_green",
+              "ped_red",
+              "car_red",
+              "car_amber",
+              "car_green",
+              "ped_green",
+              "request"
+            ]
+          },
+          "result": "FAIL",
+          "measured": {
+            "car_green": 9.833,
+            "ped_red": 24.867,
+            "car_red": 12.867,
+            "car_amber": 11.967,
+            "ped_green": 13.867,
+            "request": 9.833
+          },
+          "note": "observed order: car_green, car_green, request, car_amber, car_red, ped_green, ped_red"
+        }
+      ]
+    },
+    {
+      "test": "TC-TL-08",
+      "requirement": "REQ-TL-08",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "check": {
+            "type": "pin_check"
+          },
+          "result": "PASS",
+          "measured": [],
+          "note": "white box"
+        }
+      ]
+    }
+  ],
+  "diagnosis": {
+    "category": "firmware_logic",
+    "file": "traffic_light.c",
+    "line": 115,
+    "code": "state = S1_CAR_AMBER;",
+    "explanation": "The car amber phase duration is set to 1000 ms (T_AMBER_MS), but the measured duration is 2.0 s (plus or minus 0.1 s). This suggests that the delay in the code is incorrect.",
+    "evidence": [
+      "check {'type': 'duration', 'signal': 'car_amber', 'expect_s': 3.0, 'tol_s': 0.1} -> FAIL, measured=0.9 first car_amber phase from 11.97 s to 12.87 s"
+    ],
+    "suggested_fix": "Change T_AMBER_MS to 3000U to match the measured duration.",
+    "_meta": {
+      "model": "qwen2.5-coder:3b",
+      "seconds": 11.1,
+      "failed_tests": [
+        "TC-TL-03",
+        "TC-TL-04",
+        "TC-TL-05",
+        "TC-TL-06",
+        "TC-TL-07"
+      ]
+    },
+    "pin_check": [
+      {
+        "signal": "car_red",
+        "status": "match",
+        "code": "GPIOH pin 3",
+        "pin_map": "GPIOH pin 3",
+        "file": "pinmap.h",
+        "line": 13
+      },
+      {
+        "signal": "car_amber",
+        "status": "match",
+        "code": "GPIOH pin 6",
+        "pin_map": "GPIOH pin 6",
+        "file": "pinmap.h",
+        "line": 14
+      },
+      {
+        "signal": "car_green",
+        "status": "match",
+        "code": "GPIOH pin 7",
+        "pin_map": "GPIOH pin 7",
+        "file": "pinmap.h",
+        "line": 15
+      },
+      {
+        "signal": "ped_red",
+        "status": "match",
+        "code": "GPIOI pin 10",
+        "pin_map": "GPIOI pin 10",
+        "file": "pinmap.h",
+        "line": 16
+      },
+      {
+        "signal": "ped_green",
+        "status": "match",
+        "code": "GPIOG pin 6",
+        "pin_map": "GPIOG pin 6",
+        "file": "pinmap.h",
+        "line": 17
+      },
+      {
+        "signal": "request",
+        "status": "match",
+        "code": "GPIOG pin 7",
+        "pin_map": "GPIOG pin 7",
+        "file": "pinmap.h",
+        "line": 18
+      },
+      {
+        "signal": "ped_button",
+        "status": "match",
+        "code": "GPIOG pin 15",
+        "pin_map": "GPIOG pin 15",
+        "file": "pinmap.h",
+        "line": 21
+      }
+    ]
+  },
+  "score": {
+    "fault": "F3",
+    "name": "Amber phase 1 s instead of 3 s",
+    "detected": true,
+    "false_alarm": null,
+    "localised": false,
+    "category_correct": false,
+    "diagnosed": false,
+    "truth_line": 13
+  },
+  "code_context": {
+    "file": "traffic_light.c",
+    "rows": []
+  },
+  "passed": 1,
+  "total": 6
+}

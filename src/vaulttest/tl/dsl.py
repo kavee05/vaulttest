@@ -37,7 +37,9 @@ SPEC_FOR_MODEL = """Test case JSON shape:
      {"type": "ask_tester", "question": "<yes/no question about the LCD>", "expect": "yes" or "no"} ]
 }
 Signals: car_red, car_amber, car_green, ped_red, ped_green, request (the request lamp).
-Input: ped_button. Use ask_tester only for what is shown on the LCD."""
+Input: ped_button. Use ask_tester only for what is shown on the LCD.
+Use state_after_reset only for the state right after reset, before any button press.
+A duration check measures how long one signal stays on; a delay check measures the time from one signal turning on to another turning on."""
 
 
 def validate(tc: dict) -> list[str]:
@@ -47,7 +49,12 @@ def validate(tc: dict) -> list[str]:
             errs.append(f"missing field {k}")
     if errs:
         return errs
+    if not isinstance(tc["steps"], list) or not isinstance(tc["checks"], list):
+        return ["steps and checks must be lists"]
     for s in tc["steps"]:
+        if not isinstance(s, dict):
+            errs.append(f"step {s!r} is not an object")
+            continue
         if s.get("action") not in ACTIONS:
             errs.append(f"unknown action {s.get('action')!r}")
         if s.get("action") == "wait_until" and s.get("signal") not in SIGNALS:
@@ -55,6 +62,9 @@ def validate(tc: dict) -> list[str]:
     if not tc["checks"]:
         errs.append("no checks")
     for c in tc["checks"]:
+        if not isinstance(c, dict):
+            errs.append(f"check {c!r} is not an object")
+            continue
         t = c.get("type")
         if t not in CHECK_TYPES:
             errs.append(f"unknown check type {t!r}")
@@ -69,4 +79,12 @@ def validate(tc: dict) -> list[str]:
             for sname in c.get(field, []) if isinstance(c.get(field), list) else []:
                 if sname not in SIGNALS:
                     errs.append(f"{t}: unknown signal {sname!r}")
+        if t == "state_after_reset":
+            on_l = c.get("on") if isinstance(c.get("on"), list) else []
+            off_l = c.get("off") if isinstance(c.get("off"), list) else []
+            both = {x for x in on_l if isinstance(x, str)} & {x for x in off_l if isinstance(x, str)}
+            if both:
+                errs.append(f"state_after_reset: {sorted(both)} listed as both on and off")
+        if t in ("order", "never_together") and isinstance(c.get("signals"), list) and len(c["signals"]) < 2:
+            errs.append(f"{t}: needs at least two signals")
     return errs

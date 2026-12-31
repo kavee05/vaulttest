@@ -1,0 +1,79 @@
+{
+  "id": "TC-TL-02",
+  "requirement": "REQ-TL-02",
+  "purpose": "Verify that pressing the pedestrian button while the car signal is green results in the request lamp lighting and the car signal changing to amber after 2.0 s.",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 2.0
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "request",
+      "state": "on",
+      "timeout_s": 1.0
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_amber",
+      "state": "on",
+      "timeout_s": 1.0
+    },
+    {
+      "action": "observe",
+      "what": "LCD display showing 'Request' and 'Amber'"
+    }
+  ],
+  "checks": [
+    {
+      "type": "state_after_reset",
+      "on": [
+        "car_green"
+      ],
+      "off": [
+        "car_red",
+        "car_amber",
+        "car_green",
+        "ped_red",
+        "ped_green",
+        "request"
+      ]
+    },
+    {
+      "type": "delay",
+      "from_signal": "request",
+      "to_signal": "car_amber",
+      "expect_s": 2.0,
+      "tol_s": 0.1
+    }
+  ],
+  "_meta": {
+    "model": "qwen2.5-coder:3b",
+    "seconds": 49.5,
+    "valid": false,
+    "first_attempt_valid": false,
+    "attempts": [
+      {
+        "attempt": 1,
+        "seconds": 25.2,
+        "errors": [
+          "state_after_reset: ['car_green'] listed as both on and off"
+        ]
+      },
+      {
+        "attempt": 2,
+        "seconds": 24.3,
+        "errors": [
+          "state_after_reset: ['car_green'] listed as both on and off"
+        ]
+      }
+    ]
+  }
+}

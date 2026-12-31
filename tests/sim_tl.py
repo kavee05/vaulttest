@@ -6,8 +6,8 @@ import cv2
 import numpy as np
 
 LEDS = 8
-POS = [(180 + 40 * i, 300) for i in range(LEDS)]
-COL = [(0, 0, 255), (0, 200, 255), (0, 255, 0), (0, 0, 255), (0, 255, 0), (255, 255, 255), (255, 255, 255), (255, 255, 255)]
+POS = [(90, 220 + 15 * i) for i in range(LEDS)]   # the board's LED column: 8 red LEDs, close together
+COL = [(40, 40, 255)] * LEDS
 
 
 def schedule(fault=0, t_reset=1.0, t_press=6.0, t_press2_offset=4.0, end=40.0):
@@ -69,10 +69,10 @@ def render(path, fault=0, fps=30.0, end=40.0, jitter=True, seed=1):
         cv2.rectangle(img, (150, 60), (560, 250), (90, 60, 30), -1)   # LCD area
         for i, on in enumerate(st(t)):
             c = COL[i] if on else (70, 70, 70)
-            cv2.circle(img, POS[i], 6, c, -1)
+            cv2.circle(img, POS[i], 4, c, -1)
             if on:
                 glow = img.copy()
-                cv2.circle(glow, POS[i], 14, c, -1)
+                cv2.circle(glow, POS[i], 10, c, -1)
                 img = cv2.addWeighted(img, 0.8, glow, 0.2, 0)
         noise = rng.integers(-6, 7, img.shape, dtype=np.int16)
         img = np.clip(img.astype(np.int16) + noise, 0, 255).astype(np.uint8)
