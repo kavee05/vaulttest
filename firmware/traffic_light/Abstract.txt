@@ -1,0 +1,3 @@
+VaultTest case study: pedestrian crossing traffic light controller for the
+Keil MCBSTM32F400 board. See traffic_light.c for the states and pinmap.h for
+the pin assignment. tl_config.h selects the correct build or a seeded fault.

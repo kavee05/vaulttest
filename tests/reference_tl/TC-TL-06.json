@@ -1,0 +1,50 @@
+{
+  "id": "TC-TL-06",
+  "requirement": "REQ-TL-06",
+  "purpose": "Car green returns 1 s after pedestrian red",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 5
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "ped_green",
+      "state": "on",
+      "timeout_s": 10
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_green",
+      "state": "on",
+      "timeout_s": 20
+    },
+    {
+      "action": "observe",
+      "what": "LEDs and LCD"
+    }
+  ],
+  "checks": [
+    {
+      "type": "delay",
+      "from_signal": "ped_red",
+      "to_signal": "car_green",
+      "expect_s": 1.0,
+      "tol_s": 0.1
+    }
+  ],
+  "_meta": {
+    "author": "hand-written baseline"
+  }
+}

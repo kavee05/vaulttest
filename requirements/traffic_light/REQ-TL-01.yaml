@@ -1,0 +1,6 @@
+id: REQ-TL-01
+title: Reset state
+type: black box
+description: >
+  After reset and the lamp test, the car signal shows green, the pedestrian
+  signal shows red and the LCD shows "WAIT".

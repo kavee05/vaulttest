@@ -1,0 +1,6 @@
+id: REQ-TL-03
+title: Amber duration
+type: black box
+description: >
+  The car amber phase lasts 3.0 s (plus or minus 0.1 s), after which the car
+  signal shows red. The order is always green, amber, red.

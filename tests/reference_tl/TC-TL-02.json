@@ -1,0 +1,50 @@
+{
+  "id": "TC-TL-02",
+  "requirement": "REQ-TL-02",
+  "purpose": "Button press lights the request lamp and amber follows 2 s later",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 5
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "ped_green",
+      "state": "on",
+      "timeout_s": 10
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_green",
+      "state": "on",
+      "timeout_s": 20
+    },
+    {
+      "action": "observe",
+      "what": "LEDs and LCD"
+    }
+  ],
+  "checks": [
+    {
+      "type": "delay",
+      "from_signal": "request",
+      "to_signal": "car_amber",
+      "expect_s": 2.0,
+      "tol_s": 0.1
+    }
+  ],
+  "_meta": {
+    "author": "hand-written baseline"
+  }
+}

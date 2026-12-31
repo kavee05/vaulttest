@@ -17,3 +17,11 @@ firmware/**/DebugConfig/
 firmware/**/*.uvguix*
 firmware/**/build_log.txt
 firmware/**/flash_log.txt
+firmware/traffic_light/build_log.txt
+firmware/traffic_light/flash_log.txt
+firmware/traffic_light/Objects/
+firmware/traffic_light/Listings/
+firmware/traffic_light/Debug/
+firmware/traffic_light/*.uvguix.*
+runs/*.mp4
+runs/*.mov

@@ -1,0 +1,57 @@
+{
+  "id": "TC-TL-03",
+  "requirement": "REQ-TL-03",
+  "purpose": "Amber lasts 3 s and the order is green, amber, red",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 5
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "ped_green",
+      "state": "on",
+      "timeout_s": 10
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_green",
+      "state": "on",
+      "timeout_s": 20
+    },
+    {
+      "action": "observe",
+      "what": "LEDs and LCD"
+    }
+  ],
+  "checks": [
+    {
+      "type": "duration",
+      "signal": "car_amber",
+      "expect_s": 3.0,
+      "tol_s": 0.1
+    },
+    {
+      "type": "order",
+      "signals": [
+        "car_green",
+        "car_amber",
+        "car_red"
+      ]
+    }
+  ],
+  "_meta": {
+    "author": "hand-written baseline"
+  }
+}

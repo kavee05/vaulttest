@@ -1,0 +1,48 @@
+{
+  "id": "TC-TL-07",
+  "requirement": "REQ-TL-07",
+  "purpose": "A press during the walk is ignored",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 5
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "ped_green",
+      "state": "on",
+      "timeout_s": 10
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_green",
+      "state": "on",
+      "timeout_s": 20
+    },
+    {
+      "action": "observe",
+      "what": "LEDs and LCD"
+    }
+  ],
+  "checks": [
+    {
+      "type": "stays_off_while",
+      "signal": "request",
+      "while_signal": "ped_green"
+    }
+  ],
+  "_meta": {
+    "author": "hand-written baseline"
+  }
+}

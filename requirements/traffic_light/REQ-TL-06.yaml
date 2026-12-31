@@ -1,0 +1,7 @@
+id: REQ-TL-06
+title: End of cycle
+type: black box
+description: >
+  At the end of the countdown the pedestrian signal turns red, and 1.0 s
+  (plus or minus 0.1 s) later the car signal turns green again and the request
+  lamp is off.

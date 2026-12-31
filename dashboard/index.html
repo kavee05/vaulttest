@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VaultTest: firmware tests on the real board</title>
+<meta name="description" content="VaultTest tests embedded firmware against its requirements on a real board, finds the faulty line with a local language model, and keeps all code on the owner's machine.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="#overview" aria-label="VaultTest home">
+    <svg viewBox="0 0 24 40" aria-hidden="true"><rect x="1" y="1" width="22" height="38" rx="5"/><circle cx="12" cy="9" r="4" class="l-r"/><circle cx="12" cy="20" r="4" class="l-a"/><circle cx="12" cy="31" r="4" class="l-g"/></svg>
+    <span>VaultTest</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#overview">Overview</a>
+    <a href="#results">Results</a>
+    <a href="#diagnosis">Diagnosis</a>
+    <a href="#models">Models</a>
+    <a href="#how">How it works</a>
+  </nav>
+  <span class="where" id="where"></span>
+</header>
+
+<main id="main">
+  <section id="overview" class="hero">
+    <div class="hero-text">
+      <h1>Traffic light firmware, tested on the real board</h1>
+      <p class="lede">VaultTest turns written requirements into black box tests, measures the board from video, and reads the code to find the line that caused each failure. The language model runs on the tester's own laptop, so no firmware leaves it.</p>
+      <p class="facts" id="facts"></p>
+    </div>
+
+    <div class="bench" aria-label="Replay of a measured test run">
+      <div class="bench-head">
+        <div class="builds" role="tablist" aria-label="Firmware build" id="builds"></div>
+        <p class="build-name" id="build-name"></p>
+      </div>
+      <div class="bench-body">
+        <div class="heads" aria-hidden="true">
+          <figure class="head car">
+            <div class="lamp r" id="lamp-car_red"></div>
+            <div class="lamp a" id="lamp-car_amber"></div>
+            <div class="lamp g" id="lamp-car_green"></div>
+            <figcaption>Car</figcaption>
+          </figure>
+          <figure class="head ped">
+            <div class="lamp r" id="lamp-ped_red"></div>
+            <div class="lamp g" id="lamp-ped_green"></div>
+            <div class="req" id="lamp-request">Wait</div>
+            <figcaption>Pedestrian</figcaption>
+          </figure>
+        </div>
+        <div class="trace-wrap">
+          <svg class="trace" id="trace" role="img" aria-label="Logic trace of the six signals"></svg>
+          <div class="transport">
+            <button type="button" id="play" aria-pressed="false">Play replay</button>
+            <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Replay time">
+            <output id="clock">0.0 s</output>
+          </div>
+        </div>
+      </div>
+      <p class="bench-note" id="bench-note"></p>
+    </div>
+  </section>
+
+  <section id="results" class="band">
+    <h2>Every requirement against every build</h2>
+    <p class="intro">Each row is one firmware build flashed to the board. The correct build must pass everything; each seeded fault must make at least one test fail. Verdicts are computed by code from the measured times, never by the model.</p>
+    <div class="matrix-wrap"><table class="matrix" id="matrix"></table></div>
+    <div class="score" id="score"></div>
+  </section>
+
+  <section id="diagnosis" class="band alt">
+    <h2>Where the fault is in the code</h2>
+    <p class="intro">For every failing build the triage agent reads the code as compiled, the board pin map and the measured values, then names one line. The line is scored against the seeded fault.</p>
+    <div class="diag" id="diag"></div>
+  </section>
+
+  <section id="models" class="band">
+    <h2>Small local models compared</h2>
+    <p class="intro">Both models run through Ollama on an RTX 5060 laptop GPU with the network off.</p>
+    <div class="models" id="models-table"></div>
+  </section>
+
+  <section id="how" class="band alt how">
+    <h2>How a run works</h2>
+    <ol class="steps">
+      <li><h3>Requirements</h3><p>Eight requirements describe the crossing: light order, amber 3 s, walk 11 s, the safety rule, the button, and the pin map.</p></li>
+      <li><h3>Tests from a local model</h3><p>The test generator agent writes one black box test per requirement in a fixed format. A test that fails the format check is sent back once.</p></li>
+      <li><h3>Flash and record</h3><p>Keil builds the chosen firmware and programs the board through the ULINK2. A phone records the LEDs; the lamp test at reset lets VaultTest find each LED.</p></li>
+      <li><h3>Verdicts by code</h3><p>Durations, delays and overlaps are measured frame by frame and compared with the limits in each test.</p></li>
+      <li><h3>White box triage</h3><p>A code check compares every pin with the board pin map. The triage agent then reads the code and points to the faulty line, with evidence and a suggested fix for the engineer.</p></li>
+    </ol>
+    <figure class="board">
+      <img src="img/board.jpg" alt="Keil MCBSTM32F400 board with the LEDs, USER button and colour LCD used by the traffic light" loading="lazy">
+      <figcaption>Keil MCBSTM32F400 (STM32F407IG) programmed through a ULINK2.</figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>VaultTest is a Final Year Project at the Faculty of Artificial Intelligence, Universiti Teknologi Malaysia, by Kaveetiran A/L Sitambaram, supervised by Assoc. Prof. Dr. Noor Azurati binti Ahmad@Salleh.</p>
+  <p id="data-note"></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

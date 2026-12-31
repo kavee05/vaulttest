@@ -1,0 +1,7 @@
+id: REQ-TL-07
+title: Button ignored during the cycle
+type: black box
+description: >
+  A button press after the request has been accepted, including during the
+  walk phase, is ignored: the request lamp does not light again until the car
+  signal is green and a new press is made.

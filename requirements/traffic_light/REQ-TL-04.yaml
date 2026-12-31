@@ -1,0 +1,8 @@
+id: REQ-TL-04
+title: Pedestrian green and safety rule
+type: black box
+safety: true
+description: >
+  The pedestrian signal turns green 1.0 s (plus or minus 0.1 s) after the car
+  signal turns red. The pedestrian green must never be on at the same time as
+  the car green or the car amber.

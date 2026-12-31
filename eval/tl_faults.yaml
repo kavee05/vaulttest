@@ -1,0 +1,8 @@
+# Ground truth of the seeded faults (used only for scoring, never shown to the model).
+F0: {name: Correct build, category: none}
+F1: {name: Pedestrian button read from the wrong pin, category: hardware_related, file: pinmap.h, match: "GPIO_PIN_14"}
+F2: {name: Car red and car amber pins swapped, category: hardware_related, file: pinmap.h, match: "PIN_CAR_RED     { GPIOG, GPIO_PIN_7 }"}
+F3: {name: Amber phase 1 s instead of 3 s, category: timing, file: traffic_light.c, match: "T_AMBER_MS      1000U"}
+F4: {name: Pedestrian green during car amber, category: firmware_logic, file: traffic_light.c, match: "signals(0U, 1U, 0U, 0U, 1U);"}
+F5: {name: Countdown skips one number, category: firmware_logic, file: traffic_light.c, match: "if (n == 5) { n--; }"}
+F6: {name: Button accepted during the crossing, category: firmware_logic, file: traffic_light.c, match: "osThreadFlagsSet(tid_ctrl, FLAG_BUTTON);"}

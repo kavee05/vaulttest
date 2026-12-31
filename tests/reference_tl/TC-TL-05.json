@@ -1,0 +1,54 @@
+{
+  "id": "TC-TL-05",
+  "requirement": "REQ-TL-05",
+  "purpose": "Walk lasts 11 s with a countdown from 10 to 0",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 5
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "ped_green",
+      "state": "on",
+      "timeout_s": 10
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_green",
+      "state": "on",
+      "timeout_s": 20
+    },
+    {
+      "action": "observe",
+      "what": "LEDs and LCD"
+    }
+  ],
+  "checks": [
+    {
+      "type": "duration",
+      "signal": "ped_green",
+      "expect_s": 11.0,
+      "tol_s": 0.1
+    },
+    {
+      "type": "ask_tester",
+      "question": "Did the LCD count down every number from 10 to 0?",
+      "expect": "yes"
+    }
+  ],
+  "_meta": {
+    "author": "hand-written baseline"
+  }
+}

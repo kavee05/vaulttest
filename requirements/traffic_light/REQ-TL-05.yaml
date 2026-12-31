@@ -1,0 +1,6 @@
+id: REQ-TL-05
+title: Walk countdown
+type: black box
+description: >
+  While the pedestrian signal is green the LCD counts down from 10 to 0, one
+  number per second, so the pedestrian green lasts 11.0 s (plus or minus 0.1 s).

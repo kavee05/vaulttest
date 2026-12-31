@@ -1,0 +1,7 @@
+id: REQ-TL-08
+title: Pin assignment
+type: white box
+description: >
+  The firmware drives each signal lamp and reads the pedestrian button on the
+  port and pin given in the board pin map
+  (boards/mcbstm32f400_traffic_light_pinmap.yaml).

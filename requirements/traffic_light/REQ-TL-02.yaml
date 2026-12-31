@@ -1,0 +1,7 @@
+id: REQ-TL-02
+title: Crossing request
+type: black box
+description: >
+  When the pedestrian button is pressed while the car signal is green, the
+  request lamp lights at once and the car signal changes from green to amber
+  2.0 s (plus or minus 0.1 s) after the request lamp lights.

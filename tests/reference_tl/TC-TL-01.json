@@ -1,0 +1,61 @@
+{
+  "id": "TC-TL-01",
+  "requirement": "REQ-TL-01",
+  "purpose": "Reset state shows car green, pedestrian red and WAIT",
+  "steps": [
+    {
+      "action": "reset_board"
+    },
+    {
+      "action": "wait_s",
+      "value": 5
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "ped_green",
+      "state": "on",
+      "timeout_s": 10
+    },
+    {
+      "action": "press",
+      "input": "ped_button"
+    },
+    {
+      "action": "wait_until",
+      "signal": "car_green",
+      "state": "on",
+      "timeout_s": 20
+    },
+    {
+      "action": "observe",
+      "what": "LEDs and LCD"
+    }
+  ],
+  "checks": [
+    {
+      "type": "state_after_reset",
+      "on": [
+        "car_green",
+        "ped_red"
+      ],
+      "off": [
+        "car_red",
+        "car_amber",
+        "ped_green",
+        "request"
+      ]
+    },
+    {
+      "type": "ask_tester",
+      "question": "After the lamp test, does the LCD show WAIT?",
+      "expect": "yes"
+    }
+  ],
+  "_meta": {
+    "author": "hand-written baseline"
+  }
+}
