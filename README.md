@@ -10,6 +10,7 @@ Final Year Project (FYP 1: SAIA 3122, FYP 2), Bachelor of Artificial Intelligenc
 | Supervisor | Assoc. Prof. Dr. Noor Azurati binti Ahmad@Salleh |
 | Session | 2026/2027 |
 | Status | FYP 1: traffic light case study run on the real board (31/12/2026) |
+| Live dashboard | https://vaulttest-dashboard.vercel.app |
 
 ---
 
@@ -32,7 +33,7 @@ The system is demonstrated on a traffic light controller with a pedestrian cross
 
 ## Traffic Light Case Study Results (FYP 1)
 
-The correct build (F0) and six seeded-fault builds (F1 to F6) were flashed to the MCBSTM32F400 through the ULINK2 and recorded with a hand-held phone. The LED analyser reads the six signals from each video, the verdicts are computed in code, and the triage agent reads the compiled code and the pin map. Tests came from two local models (Qwen2.5-Coder 7B and 3B) and from a hand-written baseline. Full numbers are in `results/` and on the dashboard (`dashboard/`).
+The correct build (F0) and six seeded-fault builds (F1 to F6) were flashed to the MCBSTM32F400 through the ULINK2 and recorded with a hand-held phone. The LED analyser reads the six signals from each video, the verdicts are computed in code, and the triage agent reads the compiled code and the pin map. Tests came from two local models (Qwen2.5-Coder 7B and 3B) and from a hand-written baseline. Full numbers are in `results/` and on the live dashboard: https://vaulttest-dashboard.vercel.app (source in `dashboard/`).
 
 | Build | Seeded fault | 7B generated tests | Baseline tests | 7B diagnosis |
 |---|---|---|---|---|
